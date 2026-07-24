@@ -1,0 +1,458 @@
+{
+ "version": "2.0.0",
+ "locale": "tr",
+ "validatedAt": null,
+ "itemCount": 50,
+ "items": [
+  {
+   "id": "tr-01",
+   "index": 0,
+   "axis": "EI",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Uzun bir haftanın ardından beni en iyi toparlayan şey, sevdiğim insanlarla kurulmuş kalabalık ve gürültülü bir sofradır."
+  },
+  {
+   "id": "tr-02",
+   "index": 1,
+   "axis": "SN",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Bir film bittikten sonra kafamda asıl film başlar: başka nasıl bitebilirdi, o karakter aslında neyi temsil ediyordu…"
+  },
+  {
+   "id": "tr-03",
+   "index": 2,
+   "axis": "TF",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Tartışmada haklı çıktığım hâlde karşımdakinin yüzündeki kırgınlık, kazanmanın tadını kaçırır."
+  },
+  {
+   "id": "tr-04",
+   "index": 3,
+   "axis": "JP",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Tatilin en keyifli kısmı bence gitmeden önceki hâlidir: liste, rota, rezervasyon…"
+  },
+  {
+   "id": "tr-05",
+   "index": 4,
+   "axis": "EK",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Bir mekâna girer girmez gözüm ayrıntıya gider: bardağın ağırlığı, peçetenin dokusu… Gerçek özenin ucuz olmadığını düşünürüm."
+  },
+  {
+   "id": "tr-06",
+   "index": 5,
+   "axis": "EI",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Telefonum çalarken bazen sırf konuşacak enerjim olmadığı için açmaz, sonra mesajla dönerim."
+  },
+  {
+   "id": "tr-07",
+   "index": 6,
+   "axis": "SN",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Bir işi \"aşağı yukarı\" diye anlatan birine içim ısınmaz; bana sayı, tarih ve somut adım gerekir."
+  },
+  {
+   "id": "tr-08",
+   "index": 7,
+   "axis": "TF",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Biri derdini anlatırken içimden çözüm listesi yaparım; \"çözme, sadece dinle\" dendiğinde zorlanırım."
+  },
+  {
+   "id": "tr-09",
+   "index": 8,
+   "axis": "JP",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Günüm plansız başladığında kendimi başıboş değil, özgür hissederim."
+  },
+  {
+   "id": "tr-10",
+   "index": 9,
+   "axis": "V",
+   "reverse": false,
+   "infrequency": true,
+   "pairIndex": null,
+   "text": "Hayatım boyunca, en küçük bir nezaket yalanı dahi söylemedim."
+  },
+  {
+   "id": "tr-11",
+   "index": 10,
+   "axis": "EI",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Tanımadığım bir şehirde yolu haritadan çok, esnafa ve yoldan geçene sora sora bulmayı severim."
+  },
+  {
+   "id": "tr-12",
+   "index": 11,
+   "axis": "SN",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Yürürken bazen o kadar dalarım ki ineceğim durağı geçtiğimi ancak iki durak sonra fark ederim."
+  },
+  {
+   "id": "tr-13",
+   "index": 12,
+   "axis": "TF",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Bir dizide hiç sevmediğim karakter bile ağlasa boğazım düğümlenir."
+  },
+  {
+   "id": "tr-14",
+   "index": 13,
+   "axis": "JP",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Yarım kalmış iş zihnimde açık sekme gibi durur; kapatmadan tam anlamıyla rahat edemem."
+  },
+  {
+   "id": "tr-15",
+   "index": 14,
+   "axis": "EK",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Az eşyalı, sade bir hayat bana yoksunluk değil hafiflik gibi gelir."
+  },
+  {
+   "id": "tr-16",
+   "index": 15,
+   "axis": "EI",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Kalabalık bir davette ara sıra balkona ya da mutfağa kaçar, birkaç dakikalık sessizlikte \"şarj olurum\"."
+  },
+  {
+   "id": "tr-17",
+   "index": 16,
+   "axis": "SN",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Yemek yaparken tarife sadık kalırım; \"göz kararı\" bana özgürlük değil risk gibi gelir."
+  },
+  {
+   "id": "tr-18",
+   "index": 17,
+   "axis": "TF",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Zor bir karar verirken duyguları bilerek masadan kaldırırım; onlar geri döndüğünde karar çoktan verilmiştir."
+  },
+  {
+   "id": "tr-19",
+   "index": 18,
+   "axis": "JP",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Son dakika değişen plan beni bozmaz; hatta bazen işin en tatlı kısmı o sürpriz olur."
+  },
+  {
+   "id": "tr-20",
+   "index": 19,
+   "axis": "V",
+   "reverse": false,
+   "infrequency": true,
+   "pairIndex": null,
+   "text": "Bugüne dek hiçbir buluşmaya, hiçbir randevuya bir dakika olsun geç kalmadım."
+  },
+  {
+   "id": "tr-21",
+   "index": 20,
+   "axis": "EI",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Kafamdaki fikir, onu birine anlatırken netleşir; tek başıma düşündükçe çoğu zaman aynı yerde dönerim."
+  },
+  {
+   "id": "tr-22",
+   "index": 21,
+   "axis": "SN",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Sıradan bir sohbetteki tek bir cümle zihnimde bambaşka bir fikrin kapısını açar; konuşmaya döndüğümde konu çoktan değişmiştir."
+  },
+  {
+   "id": "tr-23",
+   "index": 22,
+   "axis": "TF",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Doğru olanı söylemeden önce kime ne hissettireceğini tartar, cümleyi baştan kurarım."
+  },
+  {
+   "id": "tr-24",
+   "index": 23,
+   "axis": "JP",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Markete listesiz gitmem; neyi neden alacağım kafamda çoktan bellidir."
+  },
+  {
+   "id": "tr-25",
+   "index": 24,
+   "axis": "EK",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Tatilde konaklamadan kısmam; günün yorgunluğu iyi bir odada silinmiyorsa o tatil bana eksik gelir."
+  },
+  {
+   "id": "tr-26",
+   "index": 25,
+   "axis": "EI",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Yol arkadaşımın uyuyakaldığı uzun bir yolculuk bana sıkıcı değil, dinlendirici gelir."
+  },
+  {
+   "id": "tr-27",
+   "index": 26,
+   "axis": "SN",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Uzak gelecek hayalleri kurmaktansa önümüzdeki ayın somut planını yapmak bana daha iyi gelir."
+  },
+  {
+   "id": "tr-28",
+   "index": 27,
+   "axis": "TF",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Aksayan bir işte aklıma önce \"kim üzülür\" değil \"hata nerede\" sorusu gelir."
+  },
+  {
+   "id": "tr-29",
+   "index": 28,
+   "axis": "JP",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Bir işi günler öncesinden bitirmek yerine, son günün baskısındaki o keskin odakla çalışmayı severim."
+  },
+  {
+   "id": "tr-30",
+   "index": 29,
+   "axis": "EK",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "İkinci el eşya almak beni rahatsız etmez; hikâyesi olan eşyayı severim."
+  },
+  {
+   "id": "tr-31",
+   "index": 30,
+   "axis": "EI",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Asansörde denk geldiğim komşuyla iki kat boyunca sohbet çıkarabilirim."
+  },
+  {
+   "id": "tr-32",
+   "index": 31,
+   "axis": "SN",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Bir mekâna dair aklımda kalan ayrıntılar değil \"havasıdır\"; kaç masa vardı bilemem ama oradaki hissi yıllar sonra bile tarif ederim."
+  },
+  {
+   "id": "tr-33",
+   "index": 32,
+   "axis": "TF",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Sevdiğim biri haksız olsa bile, kalabalık içinde ona karşı taraf tutmak bana ihanet gibi gelir."
+  },
+  {
+   "id": "tr-34",
+   "index": 33,
+   "axis": "JP",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Masam dağınıkken zihnim de dağınık çalışır; önce toparlar, sonra otururum."
+  },
+  {
+   "id": "tr-35",
+   "index": 34,
+   "axis": "EK",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Bir davete hazırlanırken kıyafet kadar saat, ayakkabı, çanta gibi detayların da yerinde olmasına önem veririm."
+  },
+  {
+   "id": "tr-36",
+   "index": 35,
+   "axis": "EI",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Bir olay hakkında ne hissettiğimi anlamak için önce yalnız kalmam gerekir; anında verdiğim cevap genelde eksik kalır."
+  },
+  {
+   "id": "tr-37",
+   "index": 36,
+   "axis": "SN",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Bir şeyi gerçekten öğrenmek için teorisini okumak bana yetmez; kendim deneyip görmek isterim."
+  },
+  {
+   "id": "tr-38",
+   "index": 37,
+   "axis": "TF",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Hediyeyi işe yararlığına göre seçerim; \"anlamlı ama kullanışsız\" bana biraz israf gibi gelir."
+  },
+  {
+   "id": "tr-39",
+   "index": 38,
+   "axis": "JP",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Menüsü upuzun restoranları severim; karar anına kadar bütün seçenekler benimdir."
+  },
+  {
+   "id": "tr-40",
+   "index": 39,
+   "axis": "V",
+   "reverse": false,
+   "infrequency": true,
+   "pairIndex": null,
+   "text": "Bugüne dek hiçbir insan ya da fikir hakkında peşin hüküm verdiğim olmadı."
+  },
+  {
+   "id": "tr-41",
+   "index": 40,
+   "axis": "EK",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": null,
+   "text": "Gelirim ikiye katlansa bile hayatımın görünüşünü büyütmek yerine aynı sadelikte sürdürmek isterim."
+  },
+  {
+   "id": "tr-42",
+   "index": 41,
+   "axis": "EI",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": 5,
+   "text": "Güzel bir haber aldığımda mesaj yetmez; ilk işim birini arayıp haberi sesini duyarak paylaşmaktır."
+  },
+  {
+   "id": "tr-43",
+   "index": 42,
+   "axis": "SN",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": 11,
+   "text": "Biri bana adres tarif ederken zihnim tarifin ayrıntısından çok \"oraya neden gittiğime\" kayar."
+  },
+  {
+   "id": "tr-44",
+   "index": 43,
+   "axis": "TF",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": 7,
+   "text": "Derdini açan bir dosta akıl vermeden önce uzun uzun ne hissettiğini sorarım; çözümü sonraya bırakırım."
+  },
+  {
+   "id": "tr-45",
+   "index": 44,
+   "axis": "JP",
+   "reverse": false,
+   "infrequency": false,
+   "pairIndex": 8,
+   "text": "Hafta sonumun iyi geçmesi, çoğu zaman cuma akşamından kabaca planlanmış olmasına bağlıdır."
+  },
+  {
+   "id": "tr-46",
+   "index": 45,
+   "axis": "EI",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": 0,
+   "text": "Kalabalık bir kutlamanın en sevdiğim anı, herkes gittikten sonra eve çöken o derin sessizliktir."
+  },
+  {
+   "id": "tr-47",
+   "index": 46,
+   "axis": "SN",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": 31,
+   "text": "Gittiğim bir mekânı anlatırken masaların yerleşimini, ışığını, hatta menüsündeki yemekleri bile sayabilirim."
+  },
+  {
+   "id": "tr-48",
+   "index": 47,
+   "axis": "TF",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": 2,
+   "text": "Bir tartışma bittiğinde aklımda kalan, kimin alındığı değil hangi düşüncenin ayakta kaldığıdır."
+  },
+  {
+   "id": "tr-49",
+   "index": 48,
+   "axis": "JP",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": 13,
+   "text": "Aynı anda birkaç yarım işim olması beni germez; her biri sırası gelince biter."
+  },
+  {
+   "id": "tr-50",
+   "index": 49,
+   "axis": "EK",
+   "reverse": true,
+   "infrequency": false,
+   "pairIndex": 4,
+   "text": "Lezzetine güvendiğim mütevazı bir esnaf lokantasını, şık ama ruhsuz bir restorana her zaman tercih ederim."
+  }
+ ]
+}

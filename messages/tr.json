@@ -1,0 +1,24 @@
+{
+  "nav": { "home": "Ana Sayfa", "philosophy": "Felsefemiz", "moments": "Anlar", "discover": "Keşfet", "profile": "Profil", "join": "Ücretsiz Katıl" },
+  "hero": {
+    "eyebrow": "風雅 · Bir Farkındalık Yolculuğu",
+    "title": "Kahve iki fincanken daha sıcak, yol iki kişiyken daha kısadır.",
+    "lead": "Hayat hızla akarken en güzel anlar sessizce geçip gider. Fugamate, koşturmadan sıyrılıp o anların farkına varanların — ve aynı farkındalığı taşıyan insanları arayanların — yolculuğuna eşlik eder.",
+    "cta": "Ücretsiz Hesabını Oluştur",
+    "trust1": "Üyelik ücretsiz",
+    "trust2": "Günde 5 özenli eşleşme",
+    "trust3": "Analizini sadece sen görürsün"
+  },
+  "fugametre": {
+    "name": "Fugametre",
+    "sectionTitle": "Uyumun ölçüsünü kendimiz koyduk",
+    "tiers": { "UYUMLU": "UYUMLU", "UYUM_SAGLANABILIR": "UYUM SAĞLANABİLİR", "CABA_VE_SANS": "ÇABA VE ŞANS LAZIM", "KUMAR": "KUMAR", "UZAK_DUR": "UZAK DUR" }
+  },
+  "test": {
+    "title": "Kişilik Testi",
+    "intro": "48 madde · yaklaşık 15 dakika · Doğru ya da yanlış yanıt yok. Acele etmeden, içinden geldiği gibi yanıtla.",
+    "scale": ["Kesinlikle Katılmıyorum", "Katılmıyorum", "Kararsızım", "Katılıyorum", "Kesinlikle Katılıyorum"],
+    "rejected": "Üyeliğin henüz onaylanamadı. Yanıtlarında, testin güvenilirliğini düşüren tutarsızlıklar tespit ettik. Lütfen soruları acele etmeden, içinden geldiği gibi yeniden yanıtla. (Deneme {attempt}/3)",
+    "blocked": "Üyelik başvurun güvenlik incelemesine alındı. Sonuç e-posta adresine bildirilecek."
+  }
+}

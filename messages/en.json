@@ -1,0 +1,25 @@
+{
+  "_note": "TASLAK çeviri — yayına çıkmadan önce profesyonel yerelleştirme + test maddeleri için psikometrik doğrulama gerekir.",
+  "nav": { "home": "Home", "philosophy": "Our Philosophy", "moments": "Moments", "discover": "Discover", "profile": "Profile", "join": "Join Free" },
+  "hero": {
+    "eyebrow": "風雅 · A Journey of Awareness",
+    "title": "Coffee is warmer with two cups; the road is shorter with two travelers.",
+    "lead": "As life rushes by, the most beautiful moments slip away in silence. Fugamate walks alongside those who step out of the rush, notice these moments — and seek people who carry the same awareness.",
+    "cta": "Create Your Free Account",
+    "trust1": "Membership is free",
+    "trust2": "5 curated matches a day",
+    "trust3": "Only you can see your analysis"
+  },
+  "fugametre": {
+    "name": "Fugametre",
+    "sectionTitle": "We built our own measure of compatibility",
+    "tiers": { "UYUMLU": "COMPATIBLE", "UYUM_SAGLANABILIR": "WORKABLE", "CABA_VE_SANS": "EFFORT & LUCK NEEDED", "KUMAR": "A GAMBLE", "UZAK_DUR": "STAY AWAY" }
+  },
+  "test": {
+    "title": "Personality Test",
+    "intro": "48 items · about 15 minutes · There are no right or wrong answers. Take your time and answer as yourself.",
+    "scale": ["Strongly Disagree", "Disagree", "Neutral", "Agree", "Strongly Agree"],
+    "rejected": "Your membership could not be approved yet. We detected inconsistencies that lower the reliability of your test. Please retake it without rushing, answering as yourself. (Attempt {attempt}/3)",
+    "blocked": "Your application has been placed under a security review. You will be notified by e-mail."
+  }
+}

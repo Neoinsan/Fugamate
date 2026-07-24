@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Fugamate — Hayatına renk ve değer katacak insanlarla buluştuğun yer. Kişilik ve yaşam tarzı temelli eşleşme.">
+<meta name="theme-color" content="#FBF7F0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Fugamate">
+<title>Fugamate — An güzeldir. Paylaşınca tamamlanır.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Zemin fildişi ve mürekkep; sakura pembesi yalnızca aksan */
+  --ink:#3A3340;
+  --ink-2:#5C4E5C;
+  --paper:#FBF7F0;
+  --card:#FFFFFF;
+  --indigo:#A84860;        /* derin gül (aksan) */
+  --indigo-soft:#F6ECEA;
+  --gold:#C99A2E;
+  --akane:#C94A57;
+  --green:#6F975F;
+  --text:#3A3340;
+  --muted:#8B8078;
+  --line:#EAE0D5;
+  --r:18px;
+  --shadow:0 10px 30px rgba(70,60,55,.10);
+  --font-d:'Cormorant Garamond',serif;
+  --font-b:'Figtree',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);background:var(--paper);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:var(--font-b);cursor:pointer;border:none}
+input,select,textarea{font-family:var(--font-b);font-size:15px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--text);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px;border-color:var(--indigo)}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px;letter-spacing:.02em;text-transform:uppercase}
+h1,h2,h3,h4{font-family:var(--font-d);color:var(--ink);line-height:1.15;font-weight:700}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+.modal-bg.hidden{display:none!important}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(251,247,240,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--font-d);font-weight:700;font-size:26px;color:var(--ink);display:flex;align-items:center;gap:9px;background:none;letter-spacing:.01em}
+.logo .mark{width:30px;height:30px;flex:0 0 auto}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links button{background:none;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
+.nav-links button:hover{background:var(--indigo-soft);color:var(--ink)}
+.nav-links button.navprem{color:var(--gold);font-weight:800}
+.nav-links button.navprem:hover{background:rgba(201,154,46,.12);color:var(--gold)}
+.nav-links button.active{background:var(--ink);color:#fff}
+.badge-premium{background:linear-gradient(90deg,var(--gold),#E8C25E);color:#4a3300;font-weight:700;font-size:12px;padding:5px 12px;border-radius:999px}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;padding:13px 26px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--indigo);color:#fff;box-shadow:0 6px 18px rgba(168,72,96,.30)}
+.btn-primary:hover{box-shadow:0 8px 24px rgba(168,72,96,.45)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.btn-gold{background:var(--gold);color:#3d2e00}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn-sm{padding:8px 16px;font-size:13px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(170deg,#FFFEFB 0%,#FAF4EC 60%,#F5EDE4 100%);color:var(--ink);border-radius:0 0 36px 36px}
+.hero::after{content:'風雅';position:absolute;right:-30px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:220px;line-height:1;color:rgba(58,51,64,.05);font-weight:700;pointer-events:none;font-family:serif}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:76px 20px 88px}
+.hero h1{color:var(--ink);font-size:clamp(38px,5.4vw,62px);font-weight:700;letter-spacing:.005em}
+.hero h1 em{font-style:italic;color:var(--indigo)}
+.hero p.lead{margin:20px 0 32px;font-size:17px;color:#6E625C;max-width:56ch}
+.hero .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--indigo);border:1px solid rgba(168,72,96,.35);background:rgba(255,255,255,.6);padding:6px 16px;border-radius:999px;margin-bottom:22px}
+.hero-trust{display:flex;gap:20px;margin-top:30px;flex-wrap:wrap;font-size:13px;color:#A08D80}
+.hero-trust span::before{content:'✓ ';color:var(--gold)}
+/* ensō — imza öğesi */
+.rings{position:relative;width:100%;max-width:380px;aspect-ratio:1;margin:0 auto}
+.rings svg{width:100%;height:100%;overflow:visible}
+.ring-pulse{transform-origin:center;animation:pulse 10s ease-in-out infinite}
+.ring-pulse.d1{animation-delay:3.3s}.ring-pulse.d2{animation-delay:6.6s}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.96)}50%{opacity:.9;transform:scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.ring-pulse{animation:none}}
+
+/* ---------- SECTIONS ---------- */
+p{text-wrap:pretty}
+h1,h2,h3,.proverb,.section-head .eyebrow{text-wrap:balance}
+section.block{padding:76px 0}
+.section-head{max-width:660px;margin:0 auto 44px;text-align:center}
+.section-head .eyebrow{display:block;font-family:var(--font-d);color:var(--ink);font-weight:700;font-size:clamp(30px,4vw,42px);letter-spacing:.14em;text-transform:uppercase;line-height:1.15}
+.section-head h2{font-family:var(--font-b);font-size:19px;font-weight:600;color:var(--ink-2);margin:12px 0 10px;letter-spacing:.01em}
+.section-head p{color:var(--muted);font-size:15.5px;line-height:1.78;text-align:left}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+.card h3{font-size:22px;margin:14px 0 8px}
+.card p{font-size:15px;color:var(--muted);line-height:1.7}
+.icon-dot{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--indigo-soft)}
+
+/* felsefe bölümü */
+.philo{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:52px 44px;overflow:hidden}
+.philo::before{content:'風雅';position:absolute;left:24px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:150px;line-height:1;color:rgba(53,85,139,.06);font-weight:700;pointer-events:none;font-family:serif}
+.philo-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.philo .word{font-family:var(--font-d);font-size:34px;color:var(--ink)}
+.philo .word small{font-size:15px;color:var(--gold);font-style:italic;margin-left:8px}
+.philo p{font-size:15px;color:var(--muted);margin-top:10px}
+.proverb{margin-top:36px;text-align:center;font-family:var(--font-d);font-style:italic;font-size:24px;color:var(--ink-2)}
+.proverb small{display:block;font-family:var(--font-b);font-style:normal;font-size:13px;color:var(--muted);margin-top:8px}
+
+/* tier tablosu */
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tier{border-radius:16px;padding:18px 14px;text-align:center;color:#fff}
+.tier b{font-family:var(--font-b);display:block;font-size:13px;letter-spacing:.03em}
+.tier span{font-size:12px;opacity:.85}
+.t5{background:#3FA45B}.t4{background:#9DB93F}.t3{background:#E0A82E}.t2{background:#E07A2E}.t1{background:#CE3B3B}
+
+/* ---------- FORMS / WIZARD ---------- */
+.panel{max-width:720px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:36px}
+.panel h2{font-size:30px;margin-bottom:6px}
+.panel .sub{color:var(--muted);font-size:14px;margin-bottom:26px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.steps{display:flex;gap:8px;margin-bottom:26px}
+.steps span{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.steps span.on{background:var(--indigo)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
+.chip.sel{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.form-actions{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+
+/* ---------- TEST ---------- */
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;box-shadow:var(--shadow)}
+.q-card .qno{font-size:12px;font-weight:700;color:var(--indigo);letter-spacing:.1em}
+.q-card .qtext{font-family:var(--font-d);font-size:23px;font-weight:600;color:var(--ink);margin:10px 0 24px;min-height:64px}
+.likert{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.likert button{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 6px;font-size:12px;font-weight:600;color:var(--muted);transition:all .12s}
+.likert button:hover{border-color:var(--indigo);color:var(--indigo)}
+.likert button.sel{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.testbar{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.testbar .track{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.testbar .fill{height:100%;background:linear-gradient(90deg,var(--indigo),var(--akane));width:0%;transition:width .25s}
+.testbar b{font-size:13px;color:var(--muted);white-space:nowrap}
+.test-alert{background:#FBEDEE;border:1.5px solid var(--akane);color:#7c2530;border-radius:14px;padding:16px 18px;font-size:14px;margin-bottom:18px}
+.test-alert b{display:block;margin-bottom:4px}
+
+/* ---------- ANALYSIS ---------- */
+.result-hero{background:linear-gradient(135deg,#FFFDF9,#F7F0E7);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:40px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;position:relative;overflow:hidden}
+.result-hero::after{content:'桜';position:absolute;right:14px;bottom:-30px;font-size:160px;color:rgba(168,72,96,.08);font-family:serif;pointer-events:none}
+.result-hero h2{color:var(--ink);font-size:34px}
+.result-hero .tname{color:var(--indigo);font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:var(--font-b)}
+.result-hero p{color:#8B8078;font-size:15px;margin-top:12px}
+.axes{margin-top:28px;display:grid;gap:14px}
+.axis .lbls{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.axis .bar{height:10px;background:var(--line);border-radius:99px;position:relative;overflow:hidden}
+.axis .bar i{position:absolute;top:0;left:0;height:100%;background:var(--indigo);border-radius:99px}
+.axis .bar i.gold{background:var(--gold)}
+.trust{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.trust .pill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-size:13px}
+.trust .pill b{display:block;font-family:var(--font-b);font-weight:800;font-size:16px}
+.ok{color:var(--green)}.warn{color:#E0A82E}.bad{color:var(--akane)}
+
+/* ---------- PROFİL SEKMESİ ---------- */
+.tabs{display:flex;gap:8px;margin:18px 0 22px}
+.tabs button{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 20px;font-weight:700;font-size:14px;color:var(--muted)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info-grid .cell{background:var(--paper);border-radius:14px;padding:12px 16px}
+.info-grid .cell span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.info-grid .cell b{font-size:15px;color:var(--ink)}
+.fav-line{font-size:14px;margin:6px 0}
+.fav-line b{color:var(--ink-2)}
+
+/* ---------- DISCOVER ---------- */
+.filters{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;margin-bottom:26px}
+.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:transform .15s}
+.pcard:hover{transform:translateY(-3px)}
+.pcard .top{display:flex;align-items:center;gap:14px}
+.avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:700;font-size:20px;color:#fff;flex:0 0 auto}
+.pcard .top b{font-family:var(--font-b);font-weight:700;font-size:15px;color:var(--ink)}
+.pcard .top span{display:block;font-size:12px;color:var(--muted)}
+.matchring{margin-left:auto;position:relative;width:56px;height:56px;flex:0 0 auto}
+.matchring svg{transform:rotate(-90deg)}
+.matchring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-b);font-weight:800;font-size:13px;color:var(--ink)}
+.fugam{margin-left:auto;flex:0 0 auto}
+.tierlabel{font-size:11px;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:999px;display:inline-block;color:#fff}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.tagrow span{font-size:11px;background:var(--indigo-soft);color:var(--ink-2);padding:4px 10px;border-radius:999px;font-weight:600}
+
+/* ---------- MODAL ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(74,55,66,.45);backdrop-filter:blur(4px);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:var(--card);border-radius:24px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:34px;position:relative}
+.modal .close{position:absolute;top:16px;right:16px;background:var(--paper);width:36px;height:36px;border-radius:50%;font-size:16px;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.plan{border:1.5px solid var(--line);border-radius:18px;padding:22px;text-align:center;position:relative}
+.plan.best{border-color:var(--indigo);box-shadow:0 8px 24px rgba(168,72,96,.16)}
+.plan .tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--indigo);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:99px;white-space:nowrap}
+.plan h4{font-size:19px}
+.plan .price{font-family:var(--font-b);font-size:26px;font-weight:800;color:var(--ink);margin:8px 0 2px}
+.plan .per{font-size:12px;color:var(--muted);margin-bottom:14px}
+
+/* ---------- CHAT ---------- */
+.chatbox{display:flex;flex-direction:column;gap:10px;background:var(--paper);border-radius:16px;padding:18px;max-height:300px;overflow:auto;margin:16px 0}
+.msg{max-width:75%;padding:10px 15px;border-radius:16px;font-size:14px}
+.msg.me{align-self:flex-end;background:var(--indigo);color:#fff;border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.chatrow{display:flex;gap:10px}
+
+/* ---------- FOOTER ---------- */
+footer{background:linear-gradient(165deg,#F6EFE6,#F1E7DA);color:#8B7A6E;margin-top:80px;padding:48px 0;border-radius:36px 36px 0 0;border-top:1px solid var(--line)}
+footer .f-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{color:var(--ink);font-family:var(--font-d);font-weight:700}
+footer small{display:block;margin-top:18px;font-size:12px;opacity:.7}
+
+
+/* ---------- ENERJİ KATMANI ---------- */
+.aurora{position:absolute;border-radius:50%;filter:blur(80px);opacity:.45;pointer-events:none;animation:aur 16s ease-in-out infinite alternate}
+.aurora.a1{width:460px;height:460px;background:#F2C7D1;top:-140px;left:-100px}
+.aurora.a2{width:380px;height:380px;background:#E9D9BF;bottom:-160px;left:30%;animation-delay:4s;opacity:.35}
+.aurora.a3{width:320px;height:320px;background:#D9E4CE;top:-80px;right:-70px;animation-delay:8s;opacity:.35}
+@keyframes aur{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,36px) scale(1.18)}}
+.hero-stage{position:relative;min-height:460px}
+.enso-draw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78%;max-width:340px}
+.enso-draw path{stroke-dasharray:620;stroke-dashoffset:620;animation:draw 2.4s .3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fcard{position:absolute;background:rgba(255,253,248,.97);color:var(--text);border-radius:16px;padding:12px 16px;font-size:12.5px;line-height:1.45;box-shadow:0 18px 40px rgba(90,75,70,.20);max-width:230px;animation:floatY 7s ease-in-out infinite}
+.fcard b{font-family:var(--font-b);font-size:12px}
+.fcard .who{display:block;margin-top:6px;font-size:11px;color:var(--muted);font-weight:700}
+.fcard.f1{top:2%;left:-4%;animation-delay:.2s}
+.fcard.f2{bottom:4%;right:-2%;animation-delay:1.6s}
+.fcard.f3{top:40%;right:-8%;animation-delay:3s;background:var(--indigo);color:#fff}
+.fcard.f3 .who{color:#C9D4E8}
+.fcard.f4{bottom:-2%;left:6%;animation-delay:4.4s;background:linear-gradient(135deg,#C99A2E,#C94A57);color:#fff;font-weight:600}
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-16px) rotate(.5deg)}}
+@media(prefers-reduced-motion:reduce){.fcard,.aurora{animation:none}.enso-draw path{animation:none;stroke-dashoffset:0}}
+.marquee{overflow:hidden;border-top:1px solid rgba(58,51,64,.08);padding:15px 0;position:relative;z-index:2}
+.marquee-in{display:inline-flex;gap:26px;white-space:nowrap;animation:mq 52s linear infinite;color:#8B8078;font-size:14px;font-weight:500}
+.marq-an{font-family:var(--font-d);font-size:16px;color:var(--ink-2)}
+.marq-an i{font-style:normal;font-family:var(--font-b);font-size:12.5px;color:var(--muted);font-weight:600}
+.marq-dot{color:var(--indigo);font-weight:800}
+@keyframes mq{to{transform:translateX(-50%)}}
+.btn-gold{background:linear-gradient(120deg,#E5B542,#C99A2E 55%,#CE8F3A);box-shadow:0 8px 26px rgba(217,166,46,.35);transition:transform .15s,box-shadow .2s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(217,166,46,.5)}
+
+
+
+/* ---------- MANİFESTO (yolculuk) ---------- */
+.manifesto{background:linear-gradient(165deg,#FFFEFB,#F8F1E8);border:1px solid var(--line);border-radius:28px;padding:60px 44px;position:relative;overflow:hidden}
+.manifesto::after{content:'道';position:absolute;right:-10px;bottom:-48px;font-size:220px;font-family:serif;color:rgba(168,72,96,.06);pointer-events:none}
+.mani-intro{font-family:var(--font-d);font-size:clamp(24px,3.2vw,36px);font-weight:600;color:var(--ink);text-align:center;line-height:1.35;margin:0 auto 52px;max-width:680px}
+.mani-intro em{font-style:italic;color:var(--indigo)}
+.journey{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.journey::before{content:'';position:absolute;top:26px;left:13%;right:13%;border-top:2px dashed #E4B8C6}
+.stop{position:relative;text-align:center;padding:0 8px}
+.stop .no{display:inline-flex;width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid var(--indigo);color:var(--indigo);font-weight:800;font-family:var(--font-b);align-items:center;justify-content:center;font-size:15px;position:relative;z-index:1;box-shadow:0 6px 16px rgba(168,72,96,.18)}
+.stop h3{font-size:28px;margin:16px 0 8px}
+.stop p{font-size:14.5px;color:var(--muted);line-height:1.6}
+.mani-close{margin:52px auto 0;text-align:center;font-family:var(--font-d);font-style:italic;font-size:clamp(20px,2.4vw,26px);color:var(--ink-2);max-width:600px}
+
+
+
+
+
+/* ---------- ETİKET ELLE EKLEME ---------- */
+.addchip{display:flex;gap:8px;margin-top:10px}
+.addchip input{flex:1;font-size:13.5px;padding:9px 12px}
+.chip.custom{border-style:dashed}
+/* ---------- FUGAMETRE ? İPUCU ---------- */
+.fghelp{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--muted);color:var(--muted);background:none;font-size:11px;font-weight:800;line-height:1;cursor:pointer;vertical-align:middle;padding:0}
+.fghelp:hover{border-color:var(--indigo);color:var(--indigo)}
+.fgtip{position:absolute;right:0;top:100%;margin-top:8px;z-index:5;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.55;font-weight:500;text-align:left;padding:12px 14px;border-radius:12px;max-width:260px;box-shadow:0 10px 26px rgba(58,51,64,.25)}
+/* ---------- FUGADEMO: aynı kişi, iki farklı bağ ---------- */
+.fugademo{display:flex;gap:34px;justify-content:center;align-items:center;margin:28px auto 24px;flex-wrap:wrap;text-align:center}
+.fugademo .who{font-size:13px;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.4}
+.fugademo-mid{opacity:.95}
+/* ---------- CANLI KESİŞİM HALKALARI ---------- */
+.duo-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;max-width:380px}
+.duo-wrap text{transition:fill .4s}
+
+/* ---------- SAKURA YAPRAKLARI ---------- */
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.petal{position:absolute;top:-26px;background:radial-gradient(circle at 30% 30%,#FFDCE5,#F0A5BC);border-radius:65% 8% 65% 8%;opacity:.85;animation:fall linear infinite}
+@keyframes fall{
+ 0%{transform:translate(0,-30px) rotate(0deg)}
+ 25%{transform:translate(28px,26vh) rotate(95deg)}
+ 50%{transform:translate(-16px,54vh) rotate(200deg)}
+ 75%{transform:translate(24px,82vh) rotate(300deg)}
+ 100%{transform:translate(-10px,110vh) rotate(390deg)}
+}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+
+/* ---------- ANLAR (an paylaşımları) ---------- */
+
+
+
+
+
+
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);transition:transform .15s}
+.mcard:hover{transform:translateY(-3px)}
+.mcard .mtop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mcard .mtop .avatar{width:38px;height:38px;font-size:15px}
+.mcard .mtop b{font-family:var(--font-b);font-size:14px;color:var(--ink)}
+.mcard .mtop span{display:block;font-size:11px;color:var(--muted)}
+
+.share-an textarea{width:100%;margin-top:10px;resize:vertical;min-height:52px}
+.an-photo-prev{display:none;max-height:220px;border-radius:14px;margin-top:10px;border:1px solid var(--line)}
+.an-photo-prev.on{display:block}
+.an-photo-btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--indigo);padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+.an-photo-btn:hover{background:var(--indigo-soft)}
+.mcard .an-img{width:100%;border-radius:12px;margin-top:10px;border:1px solid var(--line)}
+
+.mcard p{font-family:var(--font-d);font-size:18px;color:var(--ink-2);line-height:1.5}
+.mcard .mfoot{margin-top:12px;display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.mcard .mfoot button{background:none;font-size:13px;color:var(--muted);font-weight:700}
+.mcard .mfoot button.liked{color:var(--akane)}
+.share-an{background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:20px;margin-bottom:22px}
+.share-an .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.share-an textarea{flex:1;min-width:220px}
+.landing-moments{position:relative}
+.landing-moments .mgrid{grid-template-columns:repeat(3,1fr)}
+
+/* ---------- GÜNLÜK 5 EŞLEŞME / KİLİT ---------- */
+.daily-note{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:14px 18px;font-size:14px;color:var(--ink-2);margin-bottom:18px}
+.pcard.locked{cursor:pointer}
+.pcard.locked .pblur{filter:blur(6px);pointer-events:none;user-select:none}
+.pcard.locked{position:relative;overflow:hidden}
+.lockov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(247,244,236,.35);z-index:2;text-align:center;padding:10px}
+.lockov span{font-size:22px}
+.lockov b{font-family:var(--font-b);font-size:14px;color:var(--ink)}
+.lockov small{font-size:11.5px;color:var(--muted)}
+.dots5{display:flex;gap:10px;justify-content:center;margin:18px 0}
+.dots5 i{width:14px;height:14px;border-radius:50%;background:var(--gold);opacity:.9}
+.dots5 i:nth-child(n+6){background:var(--line)}
+
+
+/* ---------- MESAJLAR ---------- */
+.msg-layout{display:grid;grid-template-columns:300px 1fr;gap:16px;min-height:420px}
+.convlist{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.convitem{display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;border-bottom:1px solid var(--line)}
+.convitem:hover,.convitem.on{background:var(--indigo-soft)}
+.convitem .avatar{width:44px;height:44px;font-size:16px}
+.convitem b{font-family:var(--font-b);font-size:14px;color:var(--ink);display:block}
+.convitem span{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.unread{margin-left:auto;background:var(--akane);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.chatpane{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+.chathead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chathead b{font-family:var(--font-b);font-size:15px}
+.chatpane .chatbox{flex:1;margin:0;border-radius:0;max-height:none;background:var(--paper)}
+.chatpane .chatrow{padding:12px;border-top:1px solid var(--line)}
+.likestrip{display:flex;gap:14px;overflow-x:auto;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:16px}
+.likestrip .lp{text-align:center;font-size:11px;color:var(--muted);min-width:64px;position:relative}
+.likestrip .lp .avatar{width:52px;height:52px;margin:0 auto 4px}
+.likestrip .lp.blurred .avatar{filter:blur(6px)}
+.likestrip .lp .heart{position:absolute;top:-2px;right:4px;font-size:14px}
+.navbadge{background:var(--akane);color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;margin-left:4px;vertical-align:top}
+/* ---------- TOAST ---------- */
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s;z-index:200;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- AN YORUMLARI + FİLTRE ---------- */
+.comments{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.comments .c{font-size:13px;margin:6px 0;color:var(--ink-2)}
+.comments .c b{color:var(--ink)}
+
+/* ---------- FOTOĞRAF ---------- */
+.photo-prev{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--line);display:none}
+.photo-prev.on{display:block}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+/* ---------- AYARLAR ---------- */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.setrow:last-child{border-bottom:none}
+.setrow .sl b{font-family:var(--font-b);font-size:14px;color:var(--ink);display:block}
+.setrow .sl span{font-size:12.5px;color:var(--muted)}
+.setrow input[type=checkbox]{width:20px;height:20px}
+.setrow select,.setrow input[type=text]{width:auto;min-width:160px}
+.danger{color:var(--akane)!important;border-color:rgba(201,74,87,.4)!important}
+
+
+
+/* ---------- MOBİL RÖTUŞLAR (son bileşenler) ---------- */
+@media(max-width:700px){
+ /* Fugametre örneği: yan yana değil, alt alta okunur */
+ .fugademo{gap:18px}
+ .fugademo>div{flex:1 1 40%;min-width:130px}
+ .fugademo-mid{flex:1 1 100%!important;order:-1}
+ /* ? ipucu balonu ekrandan taşmasın */
+ .fgtip{position:fixed;left:16px;right:16px;top:auto;bottom:86px;max-width:none;margin:0}
+ /* beğenenler şeridi: kaydırma ipucu + daha küçük daireler */
+ .likestrip{gap:10px;padding:12px;-webkit-overflow-scrolling:touch}
+ .likestrip .lp{min-width:56px;font-size:10px}
+ .likestrip .lp .avatar{width:46px;height:46px}
+ /* etiket ekleme: buton alta düşmesin */
+ .addchip input{min-width:0}
+ /* test ekranı: parmakla rahat basılan Likert */
+ .likert{grid-template-columns:1fr 1fr;gap:8px}
+ .likert button{padding:14px 8px;font-size:13px;text-align:left;min-height:48px}
+ .likert button:nth-child(3){grid-column:1/-1}
+ .q-card{padding:22px 18px}
+ .q-card .qtext{font-size:18px;line-height:1.5}
+ .testbar{flex-wrap:wrap;gap:8px}
+ /* sohbet: mesaj kutusu ve gönder butonu tek satırda kalsın */
+ .chatrow{gap:8px}
+ .chatrow input{min-width:0;flex:1}
+ .chatpane{min-height:70vh}
+ /* profil detayı modalı: tam ekran hissi */
+ .modal{max-height:90vh;overflow-y:auto;border-radius:22px 22px 0 0;margin-top:auto}
+ .modal-bg{align-items:flex-end}
+ /* dokunma hedefleri en az 44px */
+ .btn{min-height:44px}
+ .chip{padding:9px 14px}
+ /* Fugametre ibresi kartlarda büyüsün */
+ .fugam svg{width:84px;height:auto}
+ /* premium kartları ve tablo benzeri ızgaralar */
+ .info-grid{grid-template-columns:1fr}
+ /* nav: logo küçülsün, üstte sadece marka + giriş kalsın */
+ .logo{font-size:22px}
+ .nav-links{gap:2px}
+}
+@media(max-width:420px){
+ .hero h1{font-size:clamp(28px,8.5vw,38px)}
+ .section-head .eyebrow{font-size:clamp(24px,7vw,32px)!important}
+ .fcard{max-width:150px;font-size:10.5px;padding:10px 12px}
+ .filters,#advFilters{grid-template-columns:1fr!important}
+}
+
+
+/* ---------- PREMIUM VURGU LİNKİ ---------- */
+.prem-link{color:var(--gold);font-weight:800;cursor:pointer;border-bottom:1.5px solid rgba(201,154,46,.5);transition:.2s}
+.prem-link:hover{color:#E8C263;border-bottom-color:#E8C263}
+/* ---------- PLAN SEÇİMİ ---------- */
+.plan{cursor:pointer;transition:.2s;position:relative}
+.plan:hover{border-color:var(--indigo);transform:translateY(-2px)}
+.plan.sel{border-color:var(--indigo);background:var(--indigo-soft);box-shadow:0 10px 26px rgba(168,72,96,.18)}
+.plan.sel::after{content:'✓';position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--indigo);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.plan .selbtn{margin-top:10px;width:100%}
+/* ---------- PREMIUM KARŞILAŞTIRMA ---------- */
+.cmp{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.cmp-row{display:grid;grid-template-columns:1fr 100px 100px;align-items:center;gap:10px;padding:13px 20px;border-bottom:1px solid var(--line);font-size:14.5px}
+.cmp-row:last-child{border-bottom:none}
+.cmp-head{background:var(--indigo-soft);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.cmp-row b{text-align:center;font-size:17px}
+.cmp-row b.ok{color:var(--green)}
+.cmp-row b.no{color:var(--line);font-size:15px}
+.cmp-row:nth-child(even){background:rgba(246,236,234,.35)}
+@media(max-width:600px){.cmp-row{grid-template-columns:1fr 56px 56px;padding:12px 14px;font-size:13.5px}}
+/* ---------- MOBİL ALT SEKME ÇUBUĞU ---------- */
+#tabbar{display:none;position:static;background:none;backdrop-filter:none;border:none}
+@media(max-width:700px){
+ #tabbar{
+  display:flex;position:fixed;top:auto!important;bottom:0;left:0;right:0;z-index:120;
+  height:auto;background:#FBF7F0;backdrop-filter:none;
+  border-top:1px solid var(--line);border-bottom:none;
+  box-shadow:0 -6px 20px rgba(70,60,55,.08);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+ }
+ #tabbar button{
+  flex:1;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:700;color:var(--muted);padding:6px 2px;border-radius:12px;position:relative;
+ }
+ #tabbar button span{font-size:19px;line-height:1}
+ #tabbar button.on{color:var(--indigo)}
+ #tabbar .tabbadge{
+  position:absolute;top:2px;right:calc(50% - 22px);background:var(--akane);color:#fff;
+  font-size:9px;font-weight:800;font-style:normal;min-width:16px;height:16px;border-radius:99px;
+  display:flex;align-items:center;justify-content:center;padding:0 4px;
+ }
+ body{padding-bottom:74px} /* çubuk içeriği örtmesin */
+ footer{margin-bottom:66px}
+}
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .hero-in{grid-template-columns:1fr;padding:52px 20px 60px;text-align:center}
+  .hero-stage{min-height:360px;margin-top:10px}
+  .fcard{max-width:190px;font-size:11.5px}
+  .fcard.f1{left:0}.fcard.f2{right:0}.fcard.f3{right:0;top:34%}.fcard.f4{left:2%}
+  .mgrid,.landing-moments .mgrid{grid-template-columns:1fr}
+  .msg-layout{grid-template-columns:1fr}
+  .msg-layout .chatpane{display:none}
+  .msg-layout.chatting .convlist{display:none}
+  .msg-layout.chatting .chatpane{display:flex}
+  .journey{grid-template-columns:1fr;gap:36px}
+  .journey::before{display:none}
+  .manifesto{padding:40px 24px}
+  .hero p.lead{margin-inline:auto}
+  .hero-trust{justify-content:center}
+  .hero::after{font-size:140px;right:-24px;opacity:.7}
+  .rings{max-width:280px}
+  .grid-3,.profiles{grid-template-columns:1fr 1fr}
+  .filters{grid-template-columns:1fr 1fr 1fr}
+  #advFilters{grid-template-columns:1fr 1fr 1fr!important}
+  .tiers{grid-template-columns:repeat(2,1fr)}
+  .philo-grid{grid-template-columns:1fr}
+  .result-hero{grid-template-columns:1fr;text-align:center}
+  .result-hero .rings{margin:0 auto}
+}
+@media(max-width:600px){
+  .grid-3,.profiles,.form-grid{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr 1fr}
+  #advFilters{grid-template-columns:1fr 1fr!important}
+  .plans{grid-template-columns:1fr}
+  .panel{padding:24px;margin:24px auto}
+  .philo{padding:36px 24px}
+  .likert button{padding:12px 2px;font-size:10px}
+  .nav-links button.hide-m{display:none}
+  .tiers{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr 1fr}
+  .q-card .qtext{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <div class="container nav-in">
+    <button class="logo" onclick="go('landing')">
+      <svg class="mark" viewBox="0 0 32 32"><path d="M16 3 A13 13 0 1 1 6.5 6.8" fill="none" stroke="#C99A2E" stroke-width="2.8" stroke-linecap="round"/></svg>
+      Fugamate
+    </button>
+    <div class="nav-links">
+      <button data-nav="landing" onclick="go('landing')" class="active hide-m">Ana Sayfa</button>
+      <button data-nav="philosophy" onclick="go('philosophy')" class="hide-m">Felsefemiz</button>
+      <button data-nav="moments" onclick="guardMoments()">Anlar</button>
+      <button data-nav="discover" onclick="guardDiscover()">Keşfet</button>
+      <button data-nav="messages" onclick="guardMessages()">Mesajlar<span class="navbadge hidden" id="msgBadge">0</span></button>
+      <button data-nav="premium" id="navPremium" onclick="go('premium');renderPremiumPage()" class="navprem">★ Premium</button>
+      <button data-nav="me" onclick="guardMe()">Profil</button>
+      <button id="navAuth" class="btn btn-primary btn-sm" onclick="go('signup')">Ücretsiz Katıl</button>
+      <span id="premiumBadge" class="badge-premium hidden">★ Premium</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= LANDING ================= -->
+<div id="screen-landing">
+  <header class="hero">
+    <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+    <div class="container hero-in">
+      <div>
+        <h1>Kahve iki fincanken <em>daha sıcak,</em><br>yol iki kişiyken <em>daha kısadır.</em></h1>
+        <p class="lead">Fugamate; hayatın akışında sana eşlik edecek, hayatına renk ve değer katacak insanları bulduğun ve onlarla buluştuğun yer. Sevgili, arkadaş, dost — adı ne olursa olsun: burada hayatı paylaşmayı bilen ve birbirine değer katan insanlar buluşur.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="go('signup')">Ücretsiz Hesabını Oluştur →</button>
+        </div>
+        <div class="hero-trust">
+          <span>Üyelik ücretsiz</span>
+          <span>Günde 5 özenli eşleşme</span>
+          <span>Analizini sadece sen görürsün</span>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="rings">
+        <svg id="duoRings" viewBox="0 0 200 200" role="img" aria-label="Canlı Fugametre: iki halkanın kesişimi uyumu gösterir">
+          <path class="ring-pulse" d="M100 12 A88 88 0 1 1 38 38" fill="none" stroke="#CE3B3B" stroke-width="2" stroke-linecap="round"/>
+          <path class="ring-pulse d1" d="M100 34 A66 66 0 1 1 54 54" fill="none" stroke="#E07A2E" stroke-width="2" stroke-linecap="round"/>
+          <path class="ring-pulse d2" d="M100 56 A44 44 0 1 1 69 69" fill="none" stroke="#E0A82E" stroke-width="2" stroke-linecap="round"/>
+          <defs><clipPath id="lensClip"><circle id="clipC" cx="78" cy="100" r="30"/></clipPath></defs>
+          <circle id="lensFill" cx="122" cy="100" r="30" clip-path="url(#lensClip)" fill="#3FA45B" opacity="0.18"/>
+          <circle id="ringA" cx="78" cy="100" r="30" fill="none" stroke="#9DB93F" stroke-width="3"/>
+          <circle id="ringB" cx="122" cy="100" r="30" fill="none" stroke="#3FA45B" stroke-width="3"/>
+          <text id="duoPct" x="100" y="104" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="15" fill="#3FA45B">%92</text>
+        </svg>
+      </div>
+      </div>
+    </div>
+    <div class="marquee"><div class="marquee-in" id="marq"></div></div>
+  </header>
+
+  <section class="block" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nasıl Çalışır</span>
+        <h2>İyi eşleşme, iyi tanımakla başlar</h2>
+        <p>Kayıt yaklaşık 20 dakikanı alır: önce kendini anlatırsın, sonra kişilik testini tamamlarsın. İkisi birlikte, algoritmanın seni tanıma biçimidir — ve buna değer. Sonsuz kaydırma da yok: Fugamate her gün senin için yalnızca beş profil seçer. Az ama öz; tıpkı iyi bir sofra gibi.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="icon-dot">📝</div><h3>1 · Kendini eksiksiz anlat</h3><p>Mesleğinden müzik zevkine, yaşam tarzından çocuk isteğine… Buradaki her ayrıntı eşleşmelerinin isabetini doğrudan artırır. Üstünkörü doldurulan profil, üstünkörü eşleşme getirir.</p></div>
+        <div class="card"><div class="icon-dot">🧠</div><h3>2 · Testi içtenlikle tamamla</h3><p>50 madde, yaklaşık 15 dakika. Doğru ya da yanlış yanıt yok; tek beklentimiz içtenlik. Bu 15 dakika, karşına çıkacak her profilin isabetini belirleyen en değerli yatırımın.</p></div>
+        <div class="card"><div class="icon-dot">🔗</div><h3>3 · Sana gerçekten uyanlarla tanış</h3><p>Algoritma kişiliğini, zevklerini, yaşam tarzını ve beklentini birlikte değerlendirir; her üye için tek bir Fugametre puanı üretir. Bu puan profile değil, <b>ikinize</b> aittir. Aynı kitapları sevmek yetmez — aynı hayata yakışmak gerekir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Fugametre</span>
+        <h2>Uyumun ölçüsünü kendimiz koyduk</h2>
+        <p>Fugamate sana <b>ölçüm</b> verir. <b>Fugametre bir profilin puanı değil, iki insanın puanıdır.</b> Aynı üyenin sende gördüğün puanı ile bir başkasının gördüğü puan aynı değildir — çünkü uyum kişiye değil, ikiliye aittir.</p>
+        <div class="fugademo">
+          <div><div id="fgDemoA"></div><div class="who">Sen ↔ Deniz</div></div>
+          <div class="fugademo-mid"><div class="avatar" style="width:56px;height:56px;font-size:20px;background:#9A6B8F;margin:0 auto">D</div><div class="who">Aynı Deniz,<br>iki farklı bağ</div></div>
+          <div><div id="fgDemoB"></div><div class="who">Başka bir üye ↔ Deniz</div></div>
+        </div>
+        <p>Peki puanın içinde ne var? Kişilik testinden zevklerine, hobilerinden yaşam tarzına ve hayattan beklentilerine kadar seni sen yapan her şeyin tek potada harmanlanmış hali. Karışım oranları mı? Orası bizim <i>özel reçetemiz</i>. Puanın bulunduğu aralık, bu bağın ne kadar emek isteyeceğini sana baştan söyler.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier t5"><b>UYUMLU</b><span>%80–100</span></div>
+        <div class="tier t4"><b>UYUM SAĞLANABİLİR</b><span>%60–79</span></div>
+        <div class="tier t3"><b>ÇABA VE ŞANS LAZIM</b><span>%40–59</span></div>
+        <div class="tier t2"><b>KUMAR</b><span>%20–39</span></div>
+        <div class="tier t1"><b>UZAK DUR</b><span>%0–19</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block landing-moments" style="padding-top:0" id="anlarPreview">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">An Paylaşımları</span>
+        <h2>Fark ettiğin anı değerli kıl</h2>
+        <p>Üyeler her gün koşturmanın arasında yakaladıkları küçük güzellikleri buraya getirir. Bir anı fark etmek — ve birinin anını fark etmek — bazen bin mesajdan daha çok şey söyler.</p>
+      </div>
+      <div class="mgrid">
+        <div class="mcard"><div class="mtop"><div class="avatar" style="background:#9A6B8F">D</div><div><b>Deniz</b><span>İstanbul</span></div></div><p>Zweig okurken metroda durağımı kaçırdım. Pişman değilim.</p><div class="mfoot"><button>❤ 56</button><button>💬 12</button></div></div>
+        <div class="mcard"><div class="mtop"><div class="avatar" style="background:#6F975F">S</div><div><b>Selin</b><span>İzmir</span></div></div><p>Kliniğe bırakılan yavru kediyi sahiplendim. Adı Fuga olacak sanırım.</p><div class="mfoot"><button>❤ 88</button><button>💬 23</button></div></div>
+        <div class="mcard"><div class="mtop"><div class="avatar" style="background:#C99A2E">A</div><div><b>Aslı</b><span>Antalya</span></div></div><p>İlk domatesim kızardı. Küçücük ama benim.</p><div class="mfoot"><button>❤ 35</button><button>💬 8</button></div></div>
+      </div>
+      <div style="text-align:center;margin-top:26px"><button class="btn btn-primary" onclick="guardMoments()">Anlara Katıl →</button></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="container">
+      <div class="philo">
+        <div style="position:relative;max-width:720px;margin:0 auto;text-align:center">
+          <span class="eyebrow" style="display:block;font-family:var(--font-d);color:var(--ink);font-weight:700;font-size:clamp(30px,4vw,42px);letter-spacing:.14em;text-transform:uppercase;line-height:1.15">Bizim Hikayemiz</span>
+          <h2 style="font-size:clamp(30px,4vw,46px);margin:14px 0 8px;letter-spacing:.04em">FUGA <span style="color:var(--indigo)">+</span> MATE</h2>
+          <p style="font-size:15.5px;color:var(--muted);line-height:1.78;text-align:left;margin-top:16px">Fugamate sadece bir tanışma uygulaması değil; bir yolculuğun aracıdır. Yolculuk şudur: Koşturmadan sıyrılmak, anların farkına varmak, onları değerli kılmak — ve benzer farkındalığı taşıyan insanlarla buluşmak. Burada insanlar sevgili, arkadaş, dost olur; ama önce yol arkadaşı olur.</p>
+          <p style="font-size:15.5px;color:var(--muted);line-height:1.78;text-align:left;margin-top:16px"><b>Fuga (風雅)</b>, kadim Japoncada hayatı güzel yaşamak ve anın estetiğinden tat almak demektir. Haiku ustası Bashō bu kelimeyle bir sanatı değil, bir yaşama biçimini tarif ediyordu: doğaya bakmayı, sıradan görüneni derinlikle görmeyi, geçip giden anın içindeki güzelliği görmeyi. Fuga anı yakalamaya çalışmaz; ona eşlik eder. Çünkü fark edilen an, değerli kılınmış andır. Popüler kültürde bu felsefenin karşılığı <i>"Carpe diem"</i>dir. Romalı şair Horatius'un Milattan Önce 23 yılında yayımlanan Odes adlı eserindeki bir dizede yer almıştır; "Carpe diem, quam minimum credula postero" yani, "Günü yakala, yarına en az güvenen ol" anlamına gelir. Ölü Ozanlar Derneği (Dead Poets Society) filmindeki "Carpe Diem" (Anı Yaşa) felsefesi, Robin Williams'ın canlandırdığı sıra dışı öğretmen John Keating'in öğrencilerine hayatı kendi kurallarıyla yaşamalarını ve klişelerden kurtularak anı olağanüstü kılmalarını aşılayan en temel mesajdır.</p>
+          <p style="font-size:15.5px;color:var(--muted);line-height:1.78;text-align:left;margin-top:16px"><b>Mate</b>, arkadaş, yoldaş anlamına gelir. Biz ise aradaki <b>+</b>'yız; bu felsefeyi paylaşan insanlar arasındaki bağı kurabilecekleri bir araç. Adımızı bu iki kelimeden kurduk; çünkü ikisi yan yana gelince, tek başlarına söyleyemediklerini söylüyor: <b>güzel yaşamak ve anların farkına varmak, paylaşacak birini bulunca tamamlanan bir mucizedir.</b></p>
+          <p style="font-size:15.5px;color:var(--muted);line-height:1.78;text-align:left;margin-top:16px">Logomuzdaki çember, Japon hat sanatının en sade ve en derin figürü olan <b>ensō</b>dur (円相): tek bir fırça darbesiyle, bir nefeste çizilen daire. Ensō'yu diğer çemberlerden ayıran şey, ustanın onu bilerek kapatmamasıdır. O küçük açıklık bir eksiklik değil, bir davettir; "henüz tamamlanmadı, hayat akmaya devam ediyor" demenin en zarif yoludur. Japon estetiğinde buna <i>wabi-sabi</i> denir: kusursuzluğu değil, canlılığı ve devinimi güzel bulmak.</p>
+        </div>
+        <div style="text-align:center;margin-top:28px"><button class="btn btn-ghost btn-sm" onclick="go('philosophy')">Felsefemizin Devamı →</button></div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section class="block" style="padding-top:0">
+    <div class="container" style="text-align:center">
+      <div class="card" style="max-width:640px;margin:0 auto;background:linear-gradient(120deg,#4A3742,#6E4A5E);border:none">
+        <h3 style="color:#fff;font-size:28px;margin-top:0">Kendini tanıtmak ücretsiz. İletişim kurmak <b class="prem-link" onclick="go('premium');renderPremiumPage()">Premium</b>.</h3>
+        <p style="color:#FBE3EA">Profilleri incele, filtrele, Fugametre puanını gör — hepsi ücretsiz. Mesajlaşmak için 1, 3 veya 6 aylık <b class="prem-link" onclick="go('premium');renderPremiumPage()">Premium</b> planlardan birini seç.</p>
+        <button class="btn btn-gold" style="margin-top:16px" onclick="go('signup')">Hemen Başla →</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= FELSEFEMİZ ================= -->
+<div id="screen-philosophy" class="hidden">
+  <div class="container" style="max-width:780px;padding-top:48px">
+    <div style="text-align:center;margin-bottom:40px">
+      <span class="eyebrow" style="display:block;font-family:var(--font-d);color:var(--ink);font-weight:700;font-size:clamp(30px,4vw,42px);letter-spacing:.14em;text-transform:uppercase;line-height:1.15">Felsefemiz</span>
+      <p style="font-size:15.5px;color:var(--muted);line-height:1.78;text-align:left;margin:22px auto 0;max-width:720px">Fugamate sadece bir tanışma uygulaması değil; bir yolculuğun aracıdır. Yolculuk şudur: Koşturmadan sıyrılmak, anların farkına varmak, onları değerli kılmak — ve benzer farkındalığı taşıyan insanlarla buluşmak. Burada insanlar sevgili, arkadaş, dost olur; ama önce yol arkadaşı olur.</p>
+    </div>
+
+    <div class="card" style="position:relative;overflow:hidden;margin-bottom:20px">
+      <span style="position:absolute;right:-8px;bottom:-34px;font-size:130px;font-family:serif;color:rgba(168,72,96,.07);pointer-events:none">風雅</span>
+      <h3 style="margin-top:0">Fuga + Mate</h3>
+      <p style="position:relative;line-height:1.78;font-size:15.5px"><b>Fuga (風雅)</b>, kadim Japoncada hayatı güzel yaşamak ve anın estetiğinden tat almak demektir. Haiku ustası Bashō bu kelimeyle bir sanatı değil, bir yaşama biçimini tarif ediyordu: doğaya bakmayı, sıradan görüneni derinlikle görmeyi, geçip giden anın içindeki güzelliği görmeyi. Fuga anı yakalamaya çalışmaz; ona eşlik eder. Çünkü fark edilen an, değerli kılınmış andır. Popüler kültürde bu felsefenin karşılığı <i>"Carpe diem"</i>dir. Romalı şair Horatius'un Milattan Önce 23 yılında yayımlanan Odes adlı eserindeki bir dizede yer almıştır; "Carpe diem, quam minimum credula postero" yani, "Günü yakala, yarına en az güvenen ol" anlamına gelir. Ölü Ozanlar Derneği (Dead Poets Society) filmindeki "Carpe Diem" (Anı Yaşa) felsefesi, Robin Williams'ın canlandırdığı sıra dışı öğretmen John Keating'in öğrencilerine hayatı kendi kurallarıyla yaşamalarını ve klişelerden kurtularak anı olağanüstü kılmalarını aşılayan en temel mesajdır.</p>
+      <p style="position:relative;line-height:1.78;margin-top:14px;font-size:15.5px"><b>Mate</b>, arkadaş, yoldaş anlamına gelir. Biz ise aradaki <b>+</b>'yız; bu felsefeyi paylaşan insanlar arasındaki bağı kurabilecekleri bir araç. Adımızı bu iki kelimeden kurduk; çünkü ikisi yan yana gelince, tek başlarına söyleyemediklerini söylüyor: <b>güzel yaşamak ve anların farkına varmak, paylaşacak birini bulunca tamamlanan bir mucizedir.</b></p>
+      <p style="position:relative;line-height:1.78;margin-top:14px;font-size:15.5px">Logomuzdaki çember, Japon hat sanatının en sade ve en derin figürü olan <b>ensō</b>dur (円相): tek bir fırça darbesiyle, bir nefeste çizilen daire. Ensō'yu diğer çemberlerden ayıran şey, ustanın onu bilerek kapatmamasıdır. O küçük açıklık bir eksiklik değil, bir davettir; "henüz tamamlanmadı, hayat akmaya devam ediyor" demenin en zarif yoludur. Japon estetiğinde buna <i>wabi-sabi</i> denir: kusursuzluğu değil, canlılığı ve devinimi güzel bulmak.</p>
+    </div>
+
+    <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin:0 auto 24px;max-width:720px">Biz, hayatın güzelliğinin, anların farkında olan ama doğru insanlara ulaşma şansını bir türlü yakalayamayanlar için varız. Düşün: yan komşun, belki de dünyada en iyi anlaşacağın insan — ama günün koşturması içinde varlığından bile habersizsin; yeni insanlar tanımaya ne zamanın yetiyor ne de enerjin. Fugamate işte o şans: benzer farkındalığı taşıyan insanları hayatın gürültüsü arasından bulur, aynı hayata oturtur.</p>
+
+    <div class="card" style="position:relative;overflow:hidden;margin-bottom:20px">
+      <span style="position:absolute;right:-4px;bottom:-30px;font-size:130px;font-family:serif;color:rgba(168,72,96,.08);pointer-events:none">桜</span>
+      <h3 style="margin-top:0">Sakura: Geçicilik ve yeniden doğuş</h3>
+      <p style="position:relative;line-height:1.78;font-size:15.5px">Sayfalarımızdaki sakura bir süs değil, bir göndermedir. Japon kültüründe kiraz çiçeği hayatın güzelliğini aynı zamanda <b>geçiciliğini ve yeniden doğuşu</b> simgeler: çiçeği bu kadar değerli kılan, kısa ömrüdür. Biz de aynı yerden bakıyoruz — hayatımıza anlam katan her şey, her an, bizi değerli kılar. Ve her şey, paylaştıkça değerli hale gelir.</p>
+    </div>
+
+    <div class="card" style="position:relative;overflow:hidden;margin-bottom:20px">
+      <span style="position:absolute;right:-4px;bottom:-30px;font-size:130px;font-family:serif;color:rgba(168,72,96,.07);pointer-events:none">面</span>
+      <h3 style="margin-top:0">Maskeler: Kabuki sahnede güzeldir, hayatta değil</h3>
+      <p style="position:relative;line-height:1.78;font-size:15.5px">Japon Kabuki tiyatrosunda maske ve makyaj bir sanattır; oyuncu kim olduğunu değil, neyi oynadığını gösterir. Bugünün dünyasında ise herkes sahnede olmadan maske takıyor: insanlar birbirine o kadar güvensiz ki kimse yüzünü göstermeden tanışıyor. Bu, sağlıklı bağ kurmayı da hayattan keyif almayı da engelliyor. Fugamate'in kişilik testi ve doğrulama rozetleri tam bu yüzden var: <b>maskeler kapıda kalır, içeride insanlar kendileri olarak tanışır.</b></p>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,#FFFDF9,#F7F0E7)">
+      <p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo);font-weight:800;margin:0 0 6px">Bizim Felsefemizi Tamamlayan Güzel Bir Hikaye</p>
+      <h3 style="margin-top:0">Ruhlarımızı beklemek</h3>
+      <p style="line-height:1.78;font-size:15.5px">Antonioni'nin <i>Bulutların Ötesinde</i> (1995) filminde anlatılan bir hikâye vardır: Afrika'da kayıp bir şehri arayan arkeologlar, yüklerini taşıyan yerli rehberlerle günlerce yol alır. Bir sabah taşıyıcılar aniden durur, yükleri indirir ve sessizce beklemeye başlar. Aceleci araştırmacılar nedenini sorduğunda aldıkları yanıt tek cümledir: <b>"Çok hızlı gidiyoruz; ruhlarımız geride kalıyor."</b></p>
+      <p style="line-height:1.78;margin-top:12px;font-size:15.5px">Çağımızın hastalığı bu: bitmeyecek hedeflere doğru koşarken manzaraları, ayrıntıları, küçük mutlulukları kaçırmak. Oysa ara sıra durup ruhumuzu beklemeli, müziği duymalı, yavaş dans etmeli, günün sonunda kendimize doğru bakmalıyız. <b>Fugamate, bu arayışı olan insanları bir araya getirmek ve bu farkındalığı çoğaltmak için kuruldu.</b></p>
+    </div>
+
+    <div class="proverb" style="margin:36px 0">Hayat güzeldir. Paylaşınca değerlenir, tamamlanır.
+      <small>Sevgili, arkadaş, dost — adı ne olursa olsun: burada hayatı paylaşmayı bilen ve birbirine değer katan insanlar buluşur.</small>
+    </div>
+
+    <div style="text-align:center;margin:40px 0">
+      <button class="btn btn-gold" onclick="go('signup')">Aramıza Katıl →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SIGNUP ================= -->
+<div id="screen-signup" class="hidden">
+  <div class="container">
+    <div class="panel">
+      <h2>Ücretsiz üyelik</h2>
+      <p class="sub">Adım 1/3 · Hesabını oluştur</p>
+      <div class="steps"><span class="on"></span><span></span><span></span></div>
+      <div class="form-grid">
+        <div class="full"><label>Ad Soyad</label><input id="f_name" placeholder="Adın Soyadın"></div>
+        <div class="full"><label>E-posta</label><input id="f_email" type="email" placeholder="ornek@eposta.com"></div>
+        <div class="full"><label>Şifre</label><input id="f_pass" type="password" placeholder="••••••••"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost btn-sm" onclick="toast('Şifre sıfırlama bağlantısı e-postana gönderildi (demo).')">Şifremi Unuttum</button>
+        <button class="btn btn-primary" onclick="submitSignup()">Devam Et →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= E-POSTA DOĞRULAMA ================= -->
+<div id="screen-verify" class="hidden">
+  <div class="container">
+    <div class="panel" style="max-width:480px;text-align:center">
+      <h2>E-postanı doğrula</h2>
+      <p class="sub"><b id="verifyMail"></b> adresine 6 haneli bir kod gönderdik.<br><span style="color:var(--gold);font-weight:700">Demo kodu: 424242</span></p>
+      <input id="verifyCode" maxlength="6" inputmode="numeric" placeholder="······" style="text-align:center;font-size:26px;letter-spacing:.4em;font-weight:800">
+      <div class="form-actions" style="justify-content:center">
+        <button class="btn btn-primary" onclick="verifyEmail()">Doğrula →</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="toast('Kod yeniden gönderildi (demo).')">Kodu Yeniden Gönder</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROFILE FORM ================= -->
+<div id="screen-profileform" class="hidden">
+  <div class="container">
+    <div class="panel" style="max-width:780px">
+      <h2>Kendini anlat</h2>
+      <p class="sub">Adım 2/3 · Yaklaşık 10 dakikanı ayır. Buradaki her ayrıntı eşleştirme algoritmasını besler; ne kadar eksiksiz ve içten doldurursan, karşına çıkan insanlar sana o kadar benzer. Acele etme — buna değer. <b>Formu ve testi doğru doldurmak, Fugamate'te en çok önem verdiğimiz konudur; çünkü karşına çıkacak her eşleşme bu bilgilerin doğruluğu üzerine kurulur.</b></p>
+      <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
+
+      <h3 style="font-size:20px;margin:6px 0 14px">Profil Fotoğrafı</h3>
+      <div style="display:flex;align-items:center;gap:18px;margin-bottom:20px;flex-wrap:wrap">
+        <img id="photoPrev" class="photo-prev" alt="Önizleme">
+        <div style="flex:1;min-width:220px">
+          <input type="file" id="p_photo" accept="image/*" onchange="photoPicked(this)">
+          <p style="font-size:12px;color:var(--muted);margin-top:6px">İsteğe bağlı. Gizlilik ayarlarından fotoğrafını bulanık gösterebilirsin.</p>
+        </div>
+      </div>
+      <h3 style="font-size:20px;margin:6px 0 14px">Kimlik & Yaşam</h3>
+      <div class="form-grid">
+        <div><label>Yaş</label><input id="p_age" type="number" min="18" max="99" placeholder="25"></div>
+        <div><label>Cinsiyet</label><select id="p_gender"><option>Kadın</option><option>Erkek</option><option>Belirtmek istemiyorum</option></select></div>
+        <div><label>Doğum Yeri</label><select id="p_birth"><option value="">Belirtmek istemiyorum</option></select></div>
+        <div><label>Yaşadığı Şehir</label><select id="p_city"><option value="">Seçiniz…</option></select></div>
+        <div><label>Meslek</label><select id="p_job"><option value="">Seçiniz…</option></select></div>
+        <div><label>Eğitim</label><select id="p_edu"><option>İlköğretim</option><option>Lise</option><option>Ön Lisans</option><option selected>Lisans</option><option>Yüksek Lisans</option><option>Doktora</option></select></div>
+        <div><label>Medeni Durum</label><select id="p_marital"><option>Bekar</option><option>Evli</option><option>Boşanmış</option><option>Dul</option><option>Belirtmek istemiyorum</option></select></div>
+        <div><label>Aradığın İlişki Tipi</label><select id="p_goal"><option>Arkadaşlık / Dostluk</option><option>Romantik İlişki</option><option>Hobi / Aktivite Arkadaşı</option><option>Üçüne de Açığım</option></select></div>
+      </div>
+
+      <h3 style="font-size:20px;margin:24px 0 14px">Fiziksel Özellikler</h3>
+      <div class="form-grid">
+        <div><label>Boy (cm)</label><input id="p_height" type="number" min="120" max="230" placeholder="170"></div>
+        <div><label>Vücut Tipi</label><select id="p_body"><option>Zayıf</option><option selected>Normal</option><option>Atletik</option><option>Balık Etli</option><option>Kilolu</option></select></div>
+        <div><label>Göz Rengi</label><select id="p_eye"><option>Kahverengi</option><option>Ela</option><option>Yeşil</option><option>Mavi</option><option>Siyah</option></select></div>
+        <div><label>Saç Rengi</label><select id="p_hair"><option>Siyah</option><option>Kahverengi</option><option>Kumral</option><option>Sarı</option><option>Kızıl</option><option>Beyaz / Gri</option></select></div>
+      </div>
+
+      <h3 style="font-size:20px;margin:24px 0 14px">Yaşam Tarzı & Değerler</h3>
+      <div class="form-grid">
+        <div><label>Sigara</label><select id="p_smoke"><option>İçmiyorum</option><option>Ara sıra</option><option>İçiyorum</option></select></div>
+        <div><label>İçki</label><select id="p_drink"><option>Kullanmıyorum</option><option selected>Sosyal içici</option><option>Düzenli</option></select></div>
+        <div><label>Çocuk Durumu</label><select id="p_childD"><option>Yok</option><option>Var — benimle yaşıyor</option><option>Var — benimle yaşamıyor</option></select></div>
+        <div><label>Çocuk İsteği</label><select id="p_childW"><option>İsterim</option><option>İstemem</option><option selected>Kararsızım</option></select></div>
+        <div><label>Beslenme</label><select id="p_diet"><option selected>Her şeyi yerim</option><option>Vejetaryen</option><option>Vegan</option><option>Pesketaryen</option><option>Glutensiz / Özel</option></select></div>
+        <div><label>Evcil Hayvan</label><select id="p_pet"><option>Var</option><option selected>Yok ama severim</option><option>İstemem</option></select></div>
+        <div><label>Dini İnanç (isteğe bağlı)</label><select id="p_belief"><option selected>Belirtmek istemiyorum</option><option>İnançlıyım</option><option>Maneviyata önem veririm</option><option>İnançlı değilim</option></select></div>
+        <div><label>Burç</label><select id="p_zodiac"><option selected>Belirtmek istemiyorum</option><option>Koç</option><option>Boğa</option><option>İkizler</option><option>Yengeç</option><option>Aslan</option><option>Başak</option><option>Terazi</option><option>Akrep</option><option>Yay</option><option>Oğlak</option><option>Kova</option><option>Balık</option></select></div>
+        <div><label>Kendini Üç Kelimeyle Anlat</label><input id="p_self3" placeholder="sakin, meraklı, vefalı…"></div>
+      </div>
+
+      <h3 style="font-size:20px;margin:24px 0 14px">Zevkler & İlgi Alanları</h3>
+      <div class="form-grid">
+        <div class="full"><label>Hobiler (birden fazla seç)</label><div class="chips" id="chips_hobby"></div><div class="addchip"><input id="add_chips_hobby" placeholder="Listede yoksa kendin ekle…" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomChip('chips_hobby')}"><button type="button" class="btn btn-ghost btn-sm" onclick="addCustomChip('chips_hobby')">+ Ekle</button></div></div>
+        <div class="full"><label>İlgi Alanları</label><div class="chips" id="chips_interest"></div><div class="addchip"><input id="add_chips_interest" placeholder="Listede yoksa kendin ekle…" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomChip('chips_interest')}"><button type="button" class="btn btn-ghost btn-sm" onclick="addCustomChip('chips_interest')">+ Ekle</button></div></div>
+        <div class="full"><label>Müzik Türleri</label><div class="chips" id="chips_music"></div><div class="addchip"><input id="add_chips_music" placeholder="Listede yoksa kendin ekle…" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomChip('chips_music')}"><button type="button" class="btn btn-ghost btn-sm" onclick="addCustomChip('chips_music')">+ Ekle</button></div></div>
+        <div class="full"><label>Film / Dizi Türleri</label><div class="chips" id="chips_film"></div><div class="addchip"><input id="add_chips_film" placeholder="Listede yoksa kendin ekle…" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomChip('chips_film')}"><button type="button" class="btn btn-ghost btn-sm" onclick="addCustomChip('chips_film')">+ Ekle</button></div></div>
+        <div class="full"><label>Kitap Türleri</label><div class="chips" id="chips_book"></div><div class="addchip"><input id="add_chips_book" placeholder="Listede yoksa kendin ekle…" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomChip('chips_book')}"><button type="button" class="btn btn-ghost btn-sm" onclick="addCustomChip('chips_book')">+ Ekle</button></div></div>
+        <div class="full"><label>Mutfaklar & Lezzetler</label><div class="chips" id="chips_cuisine"></div><div class="addchip"><input id="add_chips_cuisine" placeholder="Listede yoksa kendin ekle…" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomChip('chips_cuisine')}"><button type="button" class="btn btn-ghost btn-sm" onclick="addCustomChip('chips_cuisine')">+ Ekle</button></div></div>
+      </div>
+
+      <h3 style="font-size:20px;margin:24px 0 14px">Favorilerin <small style="font-weight:400;color:var(--muted);font-family:var(--font-b);font-size:13px">(virgülle ayır — algoritma ortak favorileri yakalar; tanıyamadığımız isimler profilinde görünür ama puana katılmaz)</small></h3>
+      <div class="form-grid">
+        <div class="full"><label>Sevdiğin Yazarlar</label><input id="p_fav_yazar" placeholder="Sabahattin Ali, Stefan Zweig…"></div>
+        <div class="full"><label>Sevdiğin Filmler / Diziler</label><input id="p_fav_film" placeholder="Amélie, Interstellar, Leyla ile Mecnun…"></div>
+        <div class="full"><label>Sevdiğin Oyuncular</label><input id="p_fav_oyuncu" placeholder="Haluk Bilginer, Meryl Streep…"></div>
+        <div class="full"><label>Sevdiğin Müzisyenler</label><input id="p_fav_muzisyen" placeholder="Sezen Aksu, Teoman, Coldplay…"></div>
+        <div class="full"><label>Sosyal Medya Profili (isteğe bağlı — doğrulama rozeti için)</label><input id="p_social" placeholder="instagram.com/kullaniciadi"></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="go('signup')">← Geri</button>
+        <button class="btn btn-primary" id="profileSubmitBtn" onclick="submitProfile()">Kişilik Testine Geç →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TEST ================= -->
+<div id="screen-test" class="hidden">
+  <div class="container" style="max-width:680px">
+    <div class="panel" style="max-width:none">
+      <h2>Kişilik Testi</h2>
+      <p class="sub">Adım 3/3 · 50 madde · yaklaşık 15 dakika · Doğru ya da yanlış yanıt yok. Acele etmeden, <b>içinden geldiği gibi</b> yanıtla — buradaki içtenliğin, karşına çıkacak her eşleşmenin isabetini belirler. <b>İçten ve doğru yanıtlar, Fugamate'in üzerine kurulduğu temeldir.</b></p>
+      <div class="test-alert hidden" id="testAlert"></div>
+      <div class="testbar"><div class="track"><div class="fill" id="testFill"></div></div><b id="testCount">1 / 50</b></div>
+      <div class="q-card">
+        <div class="qno" id="qNo">SORU 1</div>
+        <div class="qtext" id="qText"></div>
+        <div class="likert" id="likert">
+          <button data-v="1">Kesinlikle<br>Katılmıyorum</button>
+          <button data-v="2">Katılmıyorum</button>
+          <button data-v="3">Kararsızım</button>
+          <button data-v="4">Katılıyorum</button>
+          <button data-v="5">Kesinlikle<br>Katılıyorum</button>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-ghost" id="qPrev" onclick="prevQ()">← Önceki</button>
+        <button class="btn btn-ghost" id="qNext" onclick="nextQ()">Sonraki →</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost btn-sm" onclick="demoFill(true)" title="Prototip: tutarlı yanıtlarla doldur">⚡ Demo (tutarlı)</button>
+          <button class="btn btn-ghost btn-sm" onclick="demoFill(false)" title="Prototip: tutarsız yanıtlarla doldur — red akışını gösterir">🎲 Demo (tutarsız)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PROFİL (Profilim + Analizim) ================= -->
+<div id="screen-me" class="hidden">
+  <div class="container" style="max-width:860px;padding-top:36px">
+    <h2 style="font-size:32px" id="meName">Profilim</h2>
+    <div class="tabs">
+      <button id="tabP" class="on" onclick="meTab('p')">Profilim</button>
+      <button id="tabA" onclick="meTab('a')">Analizim</button>
+      <button id="tabS" onclick="meTab('s')">Ayarlar</button>
+    </div>
+
+    <div id="meProfile"></div>
+
+    <div id="meSettings" class="hidden"></div>
+
+    <div id="meAnalysis" class="hidden">
+      <div class="result-hero">
+        <div class="rings" style="max-width:180px">
+          <svg viewBox="0 0 200 200">
+            <path class="ring-pulse" d="M100 10 A90 90 0 1 1 37 37" fill="none" stroke="#A84860" stroke-width="2.5" stroke-linecap="round"/>
+            <path class="ring-pulse d1" d="M100 30 A70 70 0 1 1 51 51" fill="none" stroke="#C99A2E" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="100" y="112" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="32" fill="#4A3742" id="typeCode">—</text>
+          </svg>
+        </div>
+        <div>
+          <span class="tname" id="typeName">—</span>
+          <h2 id="typeTitle">Analizin hazır</h2>
+          <p id="typeDesc"></p>
+          <p style="font-size:12px;color:#A08D80;margin-top:14px">🔒 Bu analiz sadece sana görünür. Diğer üyeler yalnızca seninle Fugametre puanını görür.</p>
+        </div>
+      </div>
+      <div class="axes card" style="margin-top:20px" id="axesBox"></div>
+      <h3 style="margin:28px 0 4px;font-size:24px">Güvenilirlik Raporu</h3>
+      <p style="font-size:13px;color:var(--muted)">Yanıt tutarlılığın, profil doğruluğun ve profil–test uyumun ayrı ayrı puanlanır.</p>
+      <div class="trust" id="trustBox"></div>
+      <div style="text-align:center;margin:36px 0">
+        <button class="btn btn-primary" onclick="go('discover');renderDiscover()">Eşleşmelerini Gör →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ANLAR ================= -->
+<div id="screen-moments" class="hidden">
+  <div class="container" style="max-width:760px;padding-top:36px">
+    <h2 style="font-size:32px;margin-bottom:4px">Anlar</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Günün küçük güzelliklerini paylaş; seninle aynı frekansta yaşayanları keşfet.</p>
+
+    
+
+    <div class="share-an" id="shareBox">
+      <b style="font-family:var(--font-b);font-size:14px;color:var(--ink)">Bir anını paylaş</b>
+      <textarea id="anText" rows="2" placeholder="Bir manzara, bir cümle, bir fincan… fark ettiğin anı buraya bırak."></textarea>
+      <img id="anPhotoPrev" class="an-photo-prev" alt="">
+      <div class="row" style="margin-top:10px;align-items:center">
+        <label class="an-photo-btn" title="Fotoğraf ekle">
+          <input type="file" id="anPhoto" accept="image/*" onchange="anPhotoPicked(this)" hidden>
+          <span>📷 Fotoğraf ekle</span>
+        </label>
+        <button class="btn btn-primary btn-sm" style="margin-left:auto" onclick="shareMoment()">Paylaş</button>
+      </div>
+    </div>
+    <div style="display:grid;gap:16px" id="momentFeed"></div>
+  </div>
+</div>
+
+<!-- ================= DISCOVER ================= -->
+<div id="screen-discover" class="hidden">
+  <div class="container" style="padding-top:36px">
+    <h2 style="font-size:32px;margin-bottom:4px">Keşfet</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:14px">Filtrele, profilleri incele. Mesajlaşmak için Premium gerekir.</p>
+    <div class="daily-note" id="dailyNote"></div>
+    <div class="filters">
+      <div><label>Şehir</label><select id="flt_city"><option value="">Hepsi</option></select></div>
+      <div><label>Cinsiyet</label><select id="flt_gender"><option value="">Hepsi</option><option>Kadın</option><option>Erkek</option></select></div>
+      <div><label>Min Yaş</label><input id="flt_min" type="number" value="18"></div>
+      <div><label>Max Yaş</label><input id="flt_max" type="number" value="60"></div>
+      <div><label>Aradığı</label><select id="flt_goal"><option value="">Hepsi</option><option>Arkadaşlık / Dostluk</option><option>Romantik İlişki</option><option>Hobi / Aktivite Arkadaşı</option><option>Üçüne de Açığım</option></select></div>
+      <div><label>Min Fugametre</label><select id="flt_match"><option value="0">Hepsi</option><option value="20">20+</option><option value="40">40+</option><option value="60">60+</option><option value="80">80+</option></select></div>
+      <div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn btn-dark btn-sm" onclick="renderDiscover()">Filtrele</button>
+        <button class="btn btn-ghost btn-sm" onclick="$('advFilters').classList.toggle('hidden')">Detaylı Filtreler ▾</button>
+      </div>
+      <div id="advFilters" class="hidden" style="grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding-top:12px;border-top:1px dashed var(--line)">
+        <div><label>Min Eğitim</label><select id="flt_edu"><option value="">Hepsi</option><option>Lise</option><option>Ön Lisans</option><option>Lisans</option><option>Yüksek Lisans</option><option>Doktora</option></select></div>
+        <div><label>Medeni Durum</label><select id="flt_marital"><option value="">Hepsi</option><option>Bekar</option><option>Evli</option><option>Boşanmış</option><option>Dul</option></select></div>
+        <div><label>Min Boy</label><input id="flt_hmin" type="number" placeholder="cm"></div>
+        <div><label>Max Boy</label><input id="flt_hmax" type="number" placeholder="cm"></div>
+        <div><label>Sigara</label><select id="flt_smoke"><option value="">Hepsi</option><option>İçmiyorum</option><option>Ara sıra</option><option>İçiyorum</option></select></div>
+        <div><label>İçki</label><select id="flt_drink"><option value="">Hepsi</option><option>Kullanmıyorum</option><option>Sosyal içici</option><option>Düzenli</option></select></div>
+        <div><label>Çocuk İsteği</label><select id="flt_childW"><option value="">Hepsi</option><option>İsterim</option><option>İstemem</option><option>Kararsızım</option></select></div>
+        <div><label>İnanç</label><select id="flt_belief"><option value="">Hepsi</option><option>İnançlıyım</option><option>Maneviyata önem veririm</option><option>İnançlı değilim</option></select></div>
+        <div><label>Evcil Hayvan</label><select id="flt_pet"><option value="">Hepsi</option><option>Var</option><option>Yok ama severim</option><option>İstemem</option></select></div>
+        <div><label>Beslenme</label><select id="flt_diet"><option value="">Hepsi</option><option>Her şeyi yerim</option><option>Vejetaryen</option><option>Vegan</option><option>Pesketaryen</option><option>Glutensiz / Özel</option></select></div>
+        <div><label>Vücut Tipi</label><select id="flt_body"><option value="">Hepsi</option><option>Zayıf</option><option>Normal</option><option>Atletik</option><option>Balık Etli</option><option>Kilolu</option></select></div>
+        <div style="display:flex;align-items:center;gap:8px;padding-top:22px"><input type="checkbox" id="flt_verified" style="width:18px;height:18px"><label style="margin:0;text-transform:none;font-size:13px">Sadece doğrulanmış</label></div>
+      </div>
+    </div>
+    <div class="profiles" id="profileList"></div>
+  </div>
+</div>
+
+<!-- ================= MESAJLAR ================= -->
+<div id="screen-messages" class="hidden">
+  <div class="container" style="max-width:920px;padding-top:36px">
+    <h2 style="font-size:32px;margin-bottom:4px">Mesajlar</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:16px">İlgi gösterenler, seni inceleyenler ve sohbetlerin.</p>
+    <div class="likestrip" id="likesStrip"></div>
+    <div id="msgBody"></div>
+  </div>
+</div>
+
+<!-- ================= PREMIUM ================= -->
+<div id="screen-premium" class="hidden">
+  <div class="container" style="max-width:900px;padding-top:44px">
+    <div class="section-head">
+      <span class="eyebrow">Premium</span>
+      <h2>Kendini tanıtmak ücretsiz. İletişim kurmak Premium.</h2>
+      <p>Fugamate'te herkes kendini anlatır, testini tamamlar, Fugametre'sini görür ve günün beş eşleşmesiyle tanışır — bunlar hep ücretsiz. Premium, tanıştığın insanla konuşmaya başladığın yerdir.</p>
+    </div>
+
+    <div class="cmp">
+      <div class="cmp-row cmp-head"><span>Özellik</span><span>Ücretsiz</span><span>Premium</span></div>
+      <div class="cmp-row"><span>Kişilik testi ve kişilik analizin</span><b class="ok">✓</b><b class="ok">✓</b></div>
+      <div class="cmp-row"><span>Her gün 5 özenli eşleşme</span><b class="ok">✓</b><b class="ok">✓</b></div>
+      <div class="cmp-row"><span>Fugametre puanları ve detaylı filtreler</span><b class="ok">✓</b><b class="ok">✓</b></div>
+      <div class="cmp-row"><span>Anlar: paylaş, beğen, yorum yap</span><b class="ok">✓</b><b class="ok">✓</b></div>
+      <div class="cmp-row"><span>İlgi gönder ve eşleş</span><b class="ok">✓</b><b class="ok">✓</b></div>
+      <div class="cmp-row"><span>Eşleştiğin kişinin mesajını oku</span><b class="ok">✓</b><b class="ok">✓</b></div>
+      <div class="cmp-row"><span><b>Mesaj yaz ve sohbet başlat</b></span><b class="no">—</b><b class="ok">✓</b></div>
+      <div class="cmp-row"><span><b>Günün beşi dışındaki tüm profiller</b></span><b class="no">—</b><b class="ok">✓</b></div>
+      <div class="cmp-row"><span><b>Profilini kimlerin incelediği</b></span><b class="no">—</b><b class="ok">✓</b></div>
+      <div class="cmp-row"><span><b>Seni beğenenleri net gör</b></span><b class="no">—</b><b class="ok">✓</b></div>
+      <div class="cmp-row"><span><b>Öncelikli görünürlük</b></span><b class="no">—</b><b class="ok">✓</b></div>
+    </div>
+
+    <div class="plans" id="premPlans" style="margin-top:34px"></div>
+
+    <p style="text-align:center;color:var(--muted);font-size:13.5px;margin-top:22px">Dilediğin zaman iptal edebilirsin; iptal ettiğinde dönem sonuna kadar Premium devam eder.<br>Ödeme bilgilerin Fugamate'te saklanmaz.</p>
+
+    <div class="card" style="margin-top:30px">
+      <h3 style="margin-top:0">Sık sorulanlar</h3>
+      <p style="margin-top:10px"><b>Premium olmadan da tanışabilir miyim?</b><br>Evet. Profilini kurar, testini tamamlar, günün beş eşleşmesini görür, ilgi gönderir ve eşleşirsin. Eşleştiğin kişi sana yazarsa mesajını okursun; yanıt yazmak için Premium gerekir.</p>
+      <p style="margin-top:14px"><b>Neden mesajlaşma ücretli?</b><br>Çünkü ücretsiz mesajlaşma, toplu mesaj atan hesapların yuvasıdır. Bu eşik hem Fugamate'i sürdürüyor hem de gelen her mesajın gerçek bir insandan gelmesini sağlıyor.</p>
+      <p style="margin-top:14px"><b>Fugametre puanım Premium ile değişir mi?</b><br>Hayır. Fugametre yalnızca senin ve karşındakinin kim olduğuna bakar; parayla değişmez.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODALS ================= -->
+<div id="modalProfile" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+  <div class="modal" id="modalProfileBody"></div>
+</div>
+
+<div id="modalCheckout" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+  <div class="modal" style="max-width:460px">
+    <h2 style="font-size:24px;margin-top:0">Ödeme</h2>
+    <div id="checkoutSummary" style="margin:14px 0 18px"></div>
+    <div class="form-grid">
+      <div class="full"><label>Kart Üzerindeki İsim</label><input id="ck_name" placeholder="Ad Soyad"></div>
+      <div class="full"><label>Kart Numarası</label><input id="ck_num" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19"></div>
+      <div><label>Son Kullanma</label><input id="ck_exp" placeholder="AA/YY" maxlength="5"></div>
+      <div><label>CVC</label><input id="ck_cvc" inputmode="numeric" placeholder="000" maxlength="4"></div>
+    </div>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0">
+      <input type="checkbox" id="ck_terms" style="width:18px;height:18px;margin-top:1px">
+      <span>Mesafeli satış sözleşmesini ve otomatik yenileme koşullarını okudum, kabul ediyorum. Dilediğim zaman iptal edebilirim.</span>
+    </label>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px">🔒 Ödeme, lisanslı ödeme kuruluşu üzerinden alınır; kart bilgilerin Fugamate'te saklanmaz. <b>(Prototip: gerçek tahsilat yapılmaz.)</b></p>
+    <div class="form-actions" style="margin-top:16px">
+      <button class="btn btn-ghost" onclick="closeModals()">Vazgeç</button>
+      <button class="btn btn-primary" onclick="payNow()">Ödemeyi Tamamla</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalPremium" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+  <div class="modal">
+    <button class="close" onclick="closeModals()">✕</button>
+    <h2 style="font-size:28px">Mesajlaşma Premium'a özel ✨</h2>
+    <p style="color:var(--muted);font-size:14px;margin-top:6px">Profilleri incelemek ücretsiz. Bağ kurmak için bir plan seç:</p>
+    <div class="plans" id="modalPlans"></div>
+    <p style="font-size:12px;color:var(--muted);margin-top:16px">Tüm planlar sınırsız mesaj, "beni kim inceledi" ve gelişmiş filtreler içerir. (Prototipte ödeme simülasyonu yapılır.)</p>
+  </div>
+</div>
+
+<div id="modalWelcome" class="modal-bg hidden" onclick="if(event.target===this)closeModals()">
+  <div class="modal" style="max-width:520px;text-align:center">
+    <h2 style="font-size:26px">Aramıza hoş geldin 🌸</h2>
+    <p style="color:var(--muted);font-size:14px;margin:14px 0 20px">Üyeliğin onaylandı. Yolculuğun üç adımda başlıyor:</p>
+    <div style="text-align:left;font-size:14px;line-height:2">
+      <p>🧭 <b>Keşfet</b>'te bugünün 5 özenli eşleşmesi seni bekliyor.</p>
+      <p>✦ Beğendiğin profile <b>ilgi gönder</b> — karşılık gelirse eşleşirsiniz.</p>
+      <p>🌸 <b>Anlar</b>'da günün küçük güzelliklerini paylaş, farkındalığı çoğalt.</p>
+    </div>
+    <button class="btn btn-gold" style="margin-top:22px" onclick="closeModals();go('discover');renderDiscover()">Keşfete Başla →</button>
+  </div>
+</div>
+<nav id="tabbar" aria-label="Ana gezinme">
+  <button data-tab="landing" onclick="go('landing')"><span>🏠</span>Ana Sayfa</button>
+  <button data-tab="discover" onclick="guardDiscover()"><span>🧭</span>Keşfet</button>
+  <button data-tab="moments" onclick="go('moments');renderMoments()"><span>🌸</span>Anlar</button>
+  <button data-tab="messages" onclick="guardMessages()"><span>💬</span>Mesajlar<i class="tabbadge hidden" id="tabMsgBadge">0</i></button>
+  <button data-tab="me" onclick="guardMe()"><span>👤</span>Profil</button>
+</nav>
+
+<div id="toast"></div>
+
+<footer>
+  <div class="container f-in">
+    <div>
+      <b style="font-size:22px">Fugamate</b>
+      <small>風雅 — An güzeldir. Paylaşınca tamamlanır.<br>© 2026 Fugamate — Prototip</small>
+    </div>
+    <div style="font-size:13px;line-height:2">Hakkımızda · Gizlilik (KVKK) · Topluluk Kuralları · Güvenlik İpuçları · İletişim</div>
+  </div>
+</footer>
+<script>
+/* ================= BETA MODU =================
+   Denek grubu testi süresince ücretli üyelik TAMAMEN kapalıdır: herkes ücretsiz
+   kaydolur ve tüm özellikleri kullanır. E-posta doğrulaması yürürlüktedir.
+   Yayına geçerken tek satır: BETA_FREE=false → Premium katmanı aynen geri döner. */
+const BETA_FREE = true;
+function isPrem(){ return BETA_FREE || !!state.premium; }
+
+/* =====================================================================
+   FUGAMATE — Kişilik Testi + Çapraz Doğrulama + Eşleştirme v3
+   ---------------------------------------------------------------------
+   TEST (50 madde):
+   · 4 kişilik boyutu (E/I, S/N, T/F, J/P) x 10 madde = 40
+   · Yaşam Standardı Beklentisi (EK) boyutu = 6 madde (dolaylı ekonomik
+     sorular — "davul bile dengi dengine çalar")
+   · 3 nadirlik maddesi (aşırı olumlu benlik sunumunu yakalar)
+   ÇAPRAZ DOĞRULAMA: 9 madde, daha önceki bir maddenin ters ifadeli
+   ikizidir (pair). Kişi kendisi gibi yanıt vermiyorsa ikizler çelişir.
+   Ek olarak: düz çizgi yanıtlama, aşırı hız ve FORM–TEST çapraz kontrolü
+   (ör. profilde sosyal hobiler + testte aşırı içedönüklük = bayrak).
+   Tutarlılık < %60 ise ÜYELİK ONAYLANMAZ, test yeniden istenir.
+   ===================================================================== */
+
+const Q = [
+ /* 50 madde: yaşam sahnesi maddeleri — özellik doğrudan sorulmaz, durum
+    içindeki refleks ölçülür. 9 durumsal ikiz (pair) aynı özelliği farklı
+    bağlamda ve çoğu ters yönde yoklar; karakter oynayan burada açık verir. */
+ {ax:'EI',t:"Uzun bir haftanın ardından beni en iyi toparlayan şey, sevdiğim insanlarla kurulmuş kalabalık ve gürültülü bir sofradır."},
+ {ax:'SN',t:"Bir film bittikten sonra kafamda asıl film başlar: başka nasıl bitebilirdi, o karakter aslında neyi temsil ediyordu…"},
+ {ax:'TF',t:"Tartışmada haklı çıktığım hâlde karşımdakinin yüzündeki kırgınlık, kazanmanın tadını kaçırır."},
+ {ax:'JP',t:"Tatilin en keyifli kısmı bence gitmeden önceki hâlidir: liste, rota, rezervasyon…"},
+ {ax:'EK',t:"Bir mekâna girer girmez gözüm ayrıntıya gider: bardağın ağırlığı, peçetenin dokusu… Gerçek özenin ucuz olmadığını düşünürüm."},
+ {ax:'EI',rev:true,t:"Telefonum çalarken bazen sırf konuşacak enerjim olmadığı için açmaz, sonra mesajla dönerim."},
+ {ax:'SN',rev:true,t:"Bir işi \"aşağı yukarı\" diye anlatan birine içim ısınmaz; bana sayı, tarih ve somut adım gerekir."},
+ {ax:'TF',rev:true,t:"Biri derdini anlatırken içimden çözüm listesi yaparım; \"çözme, sadece dinle\" dendiğinde zorlanırım."},
+ {ax:'JP',rev:true,t:"Günüm plansız başladığında kendimi başıboş değil, özgür hissederim."},
+ {ax:'V',infreq:true,t:"Hayatım boyunca, en küçük bir nezaket yalanı dahi söylemedim."},
+ {ax:'EI',t:"Tanımadığım bir şehirde yolu haritadan çok, esnafa ve yoldan geçene sora sora bulmayı severim."},
+ {ax:'SN',t:"Yürürken bazen o kadar dalarım ki ineceğim durağı geçtiğimi ancak iki durak sonra fark ederim."},
+ {ax:'TF',t:"Bir dizide hiç sevmediğim karakter bile ağlasa boğazım düğümlenir."},
+ {ax:'JP',t:"Yarım kalmış iş zihnimde açık sekme gibi durur; kapatmadan tam anlamıyla rahat edemem."},
+ {ax:'EK',rev:true,t:"Az eşyalı, sade bir hayat bana yoksunluk değil hafiflik gibi gelir."},
+ {ax:'EI',rev:true,t:"Kalabalık bir davette ara sıra balkona ya da mutfağa kaçar, birkaç dakikalık sessizlikte \"şarj olurum\"."},
+ {ax:'SN',rev:true,t:"Yemek yaparken tarife sadık kalırım; \"göz kararı\" bana özgürlük değil risk gibi gelir."},
+ {ax:'TF',rev:true,t:"Zor bir karar verirken duyguları bilerek masadan kaldırırım; onlar geri döndüğünde karar çoktan verilmiştir."},
+ {ax:'JP',rev:true,t:"Son dakika değişen plan beni bozmaz; hatta bazen işin en tatlı kısmı o sürpriz olur."},
+ {ax:'V',infreq:true,t:"Bugüne dek hiçbir buluşmaya, hiçbir randevuya bir dakika olsun geç kalmadım."},
+ {ax:'EI',t:"Kafamdaki fikir, onu birine anlatırken netleşir; tek başıma düşündükçe çoğu zaman aynı yerde dönerim."},
+ {ax:'SN',t:"Sıradan bir sohbetteki tek bir cümle zihnimde bambaşka bir fikrin kapısını açar; konuşmaya döndüğümde konu çoktan değişmiştir."},
+ {ax:'TF',t:"Doğru olanı söylemeden önce kime ne hissettireceğini tartar, cümleyi baştan kurarım."},
+ {ax:'JP',t:"Markete listesiz gitmem; neyi neden alacağım kafamda çoktan bellidir."},
+ {ax:'EK',t:"Tatilde konaklamadan kısmam; günün yorgunluğu iyi bir odada silinmiyorsa o tatil bana eksik gelir."},
+ {ax:'EI',rev:true,t:"Yol arkadaşımın uyuyakaldığı uzun bir yolculuk bana sıkıcı değil, dinlendirici gelir."},
+ {ax:'SN',rev:true,t:"Uzak gelecek hayalleri kurmaktansa önümüzdeki ayın somut planını yapmak bana daha iyi gelir."},
+ {ax:'TF',rev:true,t:"Aksayan bir işte aklıma önce \"kim üzülür\" değil \"hata nerede\" sorusu gelir."},
+ {ax:'JP',rev:true,t:"Bir işi günler öncesinden bitirmek yerine, son günün baskısındaki o keskin odakla çalışmayı severim."},
+ {ax:'EK',rev:true,t:"İkinci el eşya almak beni rahatsız etmez; hikâyesi olan eşyayı severim."},
+ {ax:'EI',t:"Asansörde denk geldiğim komşuyla iki kat boyunca sohbet çıkarabilirim."},
+ {ax:'SN',t:"Bir mekâna dair aklımda kalan ayrıntılar değil \"havasıdır\"; kaç masa vardı bilemem ama oradaki hissi yıllar sonra bile tarif ederim."},
+ {ax:'TF',t:"Sevdiğim biri haksız olsa bile, kalabalık içinde ona karşı taraf tutmak bana ihanet gibi gelir."},
+ {ax:'JP',t:"Masam dağınıkken zihnim de dağınık çalışır; önce toparlar, sonra otururum."},
+ {ax:'EK',t:"Bir davete hazırlanırken kıyafet kadar saat, ayakkabı, çanta gibi detayların da yerinde olmasına önem veririm."},
+ {ax:'EI',rev:true,t:"Bir olay hakkında ne hissettiğimi anlamak için önce yalnız kalmam gerekir; anında verdiğim cevap genelde eksik kalır."},
+ {ax:'SN',rev:true,t:"Bir şeyi gerçekten öğrenmek için teorisini okumak bana yetmez; kendim deneyip görmek isterim."},
+ {ax:'TF',rev:true,t:"Hediyeyi işe yararlığına göre seçerim; \"anlamlı ama kullanışsız\" bana biraz israf gibi gelir."},
+ {ax:'JP',rev:true,t:"Menüsü upuzun restoranları severim; karar anına kadar bütün seçenekler benimdir."},
+ {ax:'V',infreq:true,t:"Bugüne dek hiçbir insan ya da fikir hakkında peşin hüküm verdiğim olmadı."},
+ {ax:'EK',rev:true,t:"Gelirim ikiye katlansa bile hayatımın görünüşünü büyütmek yerine aynı sadelikte sürdürmek isterim."},
+ {ax:'EI',pair:5,t:"Güzel bir haber aldığımda mesaj yetmez; ilk işim birini arayıp haberi sesini duyarak paylaşmaktır."},
+ {ax:'SN',pair:11,t:"Biri bana adres tarif ederken zihnim tarifin ayrıntısından çok \"oraya neden gittiğime\" kayar."},
+ {ax:'TF',pair:7,t:"Derdini açan bir dosta akıl vermeden önce uzun uzun ne hissettiğini sorarım; çözümü sonraya bırakırım."},
+ {ax:'JP',pair:8,t:"Hafta sonumun iyi geçmesi, çoğu zaman cuma akşamından kabaca planlanmış olmasına bağlıdır."},
+ {ax:'EI',rev:true,pair:0,t:"Kalabalık bir kutlamanın en sevdiğim anı, herkes gittikten sonra eve çöken o derin sessizliktir."},
+ {ax:'SN',rev:true,pair:31,t:"Gittiğim bir mekânı anlatırken masaların yerleşimini, ışığını, hatta menüsündeki yemekleri bile sayabilirim."},
+ {ax:'TF',rev:true,pair:2,t:"Bir tartışma bittiğinde aklımda kalan, kimin alındığı değil hangi düşüncenin ayakta kaldığıdır."},
+ {ax:'JP',rev:true,pair:13,t:"Aynı anda birkaç yarım işim olması beni germez; her biri sırası gelince biter."},
+ {ax:'EK',rev:true,pair:4,t:"Lezzetine güvendiğim mütevazı bir esnaf lokantasını, şık ama ruhsuz bir restorana her zaman tercih ederim."},
+];
+
+const TYPES = {
+ INTJ:['Stratejist','Uzun vadeli düşünen, bağımsız ve kararlı. Az ama derin bağlar kurar; fikir tartışmalarından beslenir.'],
+ INTP:['Çözümleyici','Meraklı, analitik ve özgün. Onu kazanmanın yolu zihnini kıpırdatan sohbetlerden geçer.'],
+ ENTJ:['Öncü','Doğal lider; hedef odaklı ve net. Kendine güvenen, hızlı düşünen insanlarla iyi anlaşır.'],
+ ENTP:['Kıvılcım','Tartışmayı ve fikir jimnastiğini seven, enerjik ve yaratıcı. Rutinden çabuk sıkılır.'],
+ INFJ:['Rehber','Derin, sezgisel ve idealist. Küçük ama çok anlamlı bir çevre kurar; yüzeysellikten kaçar.'],
+ INFP:['Hayalperest','Değerleriyle yaşayan, empatik ve yaratıcı. İçtenliği hisseder; sahiciliğe çekilir.'],
+ ENFJ:['İlham Veren','İnsanları büyütür, bağ kurar, organize eder. Sıcak ve karizmatik bir sosyal mıknatıs.'],
+ ENFP:['Gezgin Ruh','Coşkulu, sıcak, olasılıklarla dolu. Yeni insanlar ve yeni deneyimler onun yakıtıdır.'],
+ ISTJ:['Güvenilir','Sözünün eri, düzenli ve sorumlu. Sadakati ve istikrarı arayanlar için sağlam bir liman.'],
+ ISFJ:['Gözeten','Sessizce ilgilenen, koruyan, hatırlayan. Nezaketi ve emeği ilişkinin diline çevirir.'],
+ ESTJ:['Düzenleyici','Pratik, kararlı, organize. Planı yapar, ekibi toplar, işi bitirir.'],
+ ESFJ:['Bağ Kuran','Toplulukların kalbi; misafirperver ve ilgili. Uyumu ve birlikteliği önemser.'],
+ ISTP:['Usta','Elleriyle düşünen, sakin ve pratik. Aksiyon ve özgürlük ister; laf kalabalığı sevmez.'],
+ ISFP:['Sanatçı','Estetiğe ve ana duyarlı, yumuşak başlı ama özgür ruhlu. Deneyimle bağ kurar.'],
+ ESTP:['Aksiyoncu','Cesur, enerjik, anı yaşayan. Heyecanı paylaşacak yol arkadaşları arar.'],
+ ESFP:['Neşe Kaynağı','Sahnenin ve sofranın yıldızı. Eğlenceyi, spontaneliği ve insan sıcaklığını sever.']
+};
+
+const HOBBIES=['Doğa Yürüyüşü','Fotoğrafçılık','Yemek Yapmak','Kitap Okumak','Yoga','Pilates','Koşu','Fitness','Kamp','Satranç','Dans','Resim','Bisiklet','Dalış','Yüzme','Bahçecilik','Video Oyunları','Enstrüman','Balık Tutmak','Motosiklet','El Sanatları','Koleksiyon','Meditasyon','Tenis'];
+const INTERESTS=['Seyahat','Psikoloji','Teknoloji','Tarih','Felsefe','Sinema','Tiyatro','Astronomi','Astroloji','Moda','Girişimcilik','Hayvanlar','Gönüllülük','Mimari','Spor','Bilim','Sanat Tarihi','Gastronomi','Kişisel Gelişim','Doğa & Çevre','Otomobil','Yatırım & Finans'];
+const MUSIC=['Pop','Rock','Metal','Türkçe Slow','Jazz','Blues','Klasik','Elektronik','Rap','Arabesk','Indie','Türk Halk Müziği','Türk Sanat Müziği','K-Pop','Latin','Film Müzikleri'];
+const FILMS=['Dram','Komedi','Romantik Komedi','Bilim Kurgu','Gerilim','Polisiye','Belgesel','Romantik','Fantastik','Anime','Korku','Bağımsız','Tarihî','Biyografi','Aksiyon','Yerli Sinema'];
+const CUISINES=['Türk Mutfağı','Ev Yemekleri','Sokak Lezzetleri','Kebap & Izgara','Deniz Ürünleri','İtalyan Mutfağı','Uzak Doğu Mutfağı','Dünya Mutfakları','Tatlılar','Vegan & Sağlıklı','Kahve Tutkusu','Gurme Deneyimler'];
+const BOOKS=['Roman','Klasikler','Polisiye & Gerilim','Bilim Kurgu & Fantastik','Şiir','Deneme','Kişisel Gelişim','Tarih','Biyografi','Felsefe','Öykü','Çizgi Roman'];
+const EDU_LEVEL={'İlköğretim':1,'Lise':2,'Ön Lisans':3,'Lisans':4,'Yüksek Lisans':5,'Doktora':6};
+
+
+/* ================= İSİM / ETİKET DOĞRULAMA =================
+   İki katman:
+   1) Saçmalık dedektörü — klavye ezme, ünsüz yığını, harf tekrarı reddedilir.
+   2) Sözlük doğrulaması — bilinen isimler NORMALİZE edilip "doğrulanmış" sayılır.
+      Sözlükte olmayan gerçek bir isim (niş bir şair, bağımsız bir müzisyen) YASAKLANMAZ;
+      "doğrulanmamış" olarak kaydedilir ve Fugametre'ye KATKI VERMEZ.
+      Üretimde sözlüğün yerini kitap/film/müzik veritabanları (Open Library, TMDB,
+      MusicBrainz) alır; kural aynı kalır. */
+const VOWELS='aeıioöuüâîû';
+function nameLooksReal(s){
+ const t=s.toLocaleLowerCase('tr');
+ if(t.length<2)return false;
+ if(!/[a-zçğıöşü]/i.test(t))return false;
+ if(/(.)\1\1/.test(t))return false;                       // aaa, sss
+ const words=t.split(/[\s.]+/).filter(Boolean);
+ for(const w of words){
+  if(w.length<2)continue;
+  const v=[...w].filter(c=>VOWELS.includes(c)).length;
+  if(v===0)return false;                                   // sesli harfsiz kelime
+  if(w.length>3 && v/w.length<0.18)return false;           // ünsüz yığını: qwrtyp
+  if(/^(asd|sdf|qwe|zxc|wer|jkl|abc|123)/.test(w))return false; // klavye ezme
+ }
+ return true;
+}
+const FAV_DICT={
+ yazar:['sabahattin ali','orhan pamuk','yaşar kemal','ahmet hamdi tanpınar','oğuz atay','sait faik abasıyanık','nazım hikmet','cemal süreya','edip cansever','turgut uyar','attila ilhan','aziz nesin','zülfü livaneli','elif şafak','ayşe kulin','ahmet ümit','iskender pala','murathan mungan','hakan günday','tezer özlü','leyla erbil','adalet ağaoğlu','fyodor dostoyevski','lev tolstoy','anton çehov','franz kafka','albert camus','jean paul sartre','stefan zweig','george orwell','gabriel garcia marquez','jose saramago','italo calvino','umberto eco','haruki murakami','yukio mişima','kazuo ishiguro','virginia woolf','jane austen','ernest hemingway','john steinbeck','charles bukowski','milan kundera','hermann hesse','friedrich nietzsche','marcus aurelius','isaac asimov','philip k dick','frank herbert','ursula k le guin','j r r tolkien','stephen king','agatha christie','victor hugo','honore de balzac','marcel proust','emile zola','paulo coelho','dan brown','yuval noah harari'],
+ film:['kış uykusu','bir zamanlar anadoluda','uzak','ahlat ağacı','masumiyet','eşkıya','babam ve oğlum','tabutta rövaşata','muhsin bey','vizontele','kelebeğin rüyası','ayla','sürü','yol','umut','esaretin bedeli','baba','iyi kötü ve çirkin','pulp fiction','interstellar','inception','matrix','fight club','forrest gump','yüzüklerin efendisi','başlangıç','yıldızlararası','esintiler','amelie','la la land','parasite','oldboy','yedi samuray','ruhların kaçışı','komşum totoro','cennet sineması','hayat güzeldir','büyük budapeşte oteli','joker','se7en','şeytanın avukatı','truman show','requiem for a dream','eternal sunshine','the godfather','schindlerin listesi','gladyatör','titanik','yeşil yol','kuzuların sessizliği','blade runner','2001 uzay macerası','taksi şoförü','apocalypse now','casablanca','sunset boulevard','bisiklet hırsızları'],
+ oyuncu:['yılmaz güney','şener şen','kemal sunal','tarık akan','müjde ar','türkan şoray','fatma girik','cüneyt arkın','haluk bilginer','yılmaz erdoğan','cem yılmaz','engin altan düzyatan','kıvanç tatlıtuğ','beren saat','halit ergenç','çağatay ulusoy','burcu biricik','songül öden','okan yalabık','erkan koray','al pacino','robert de niro','marlon brando','jack nicholson','morgan freeman','tom hanks','leonardo dicaprio','brad pitt','johnny depp','christian bale','joaquin phoenix','anthony hopkins','daniel day lewis','gary oldman','edward norton','matt damon','ryan gosling','denzel washington','meryl streep','cate blanchett','natalie portman','scarlett johansson','emma stone','marion cotillard','audrey hepburn','marilyn monroe','ingrid bergman','sophia loren','tilda swinton','juliette binoche','toshiro mifune','song kang ho'],
+ muzisyen:['barış manço','cem karaca','erkin koray','fikret kızılok','sezen aksu','ajda pekkan','müslüm gürses','orhan gencebay','ibrahim tatlıses','neşet ertaş','aşık veysel','zeki müren','bülent ersoy','tarkan','sertab erener','teoman','şebnem ferah','duman','mor ve ötesi','athena','manga','yüksek sadakat','replikas','baba zula','gaye su akyol','altın gün','can bonomo','mabel matiz','sıla','kenan doğulu','fazıl say','idil biret','the beatles','pink floyd','led zeppelin','queen','radiohead','nirvana','metallica','iron maiden','pearl jam','the doors','david bowie','bob dylan','johnny cash','leonard cohen','tom waits','nick cave','miles davis','john coltrane','bill evans','chet baker','ella fitzgerald','nina simone','billie holiday','frank sinatra','amy winehouse','adele','coldplay','arctic monkeys','tame impala','daft punk','massive attack','portishead','sigur ros','ludovico einaudi','yann tiersen','johann sebastian bach','ludwig van beethoven','wolfgang amadeus mozart','frederic chopin','claude debussy','erik satie','antonio vivaldi','pyotr ilyich çaykovski']
+};
+const FAV_ALIASES={'dostoyevski':'fyodor dostoyevski','tolstoy':'lev tolstoy','çehov':'anton çehov','kafka':'franz kafka','camus':'albert camus','zweig':'stefan zweig','orwell':'george orwell','marquez':'gabriel garcia marquez','murakami':'haruki murakami','hemingway':'ernest hemingway','bukowski':'charles bukowski','kundera':'milan kundera','hesse':'hermann hesse','nietzsche':'friedrich nietzsche','tolkien':'j r r tolkien','pamuk':'orhan pamuk','tanpınar':'ahmet hamdi tanpınar','oğuz atay':'oğuz atay','nazım':'nazım hikmet','manço':'barış manço','müslüm':'müslüm gürses','tarkan':'tarkan','pink floyd':'pink floyd','beatles':'the beatles','bach':'johann sebastian bach','beethoven':'ludwig van beethoven','mozart':'wolfgang amadeus mozart','chopin':'frederic chopin','pacino':'al pacino','de niro':'robert de niro','dicaprio':'leonardo dicaprio','şener şen':'şener şen','kemal sunal':'kemal sunal'};
+function normFav(s){
+ return s.toLocaleLowerCase('tr').replace(/[^\wçğıöşüâîû\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+/* Bir favoriyi doğrular: {name, ok, verified} */
+function checkFav(raw,kind){
+ const n=normFav(raw);
+ if(!nameLooksReal(n))return {name:n,ok:false,verified:false};
+ const canon=FAV_ALIASES[n]||n;
+ const verified=FAV_DICT[kind].includes(canon);
+ return {name:verified?canon:n,ok:true,verified};
+}
+
+/* ================= KULLANICI ETİKETİ EKLEME ================= */
+function addCustomChip(gid){
+ const inp=$('add_'+gid);
+ let v=inp.value.trim().replace(/\s+/g,' ');
+ if(v.length<2){toast('Etiket en az 2 karakter olmalı.');return}
+ if(v.length>28){toast('Etiket çok uzun (en fazla 28 karakter).');return}
+ if(!nameLooksReal(v)){toast('Bu etiket anlamlı görünmüyor. Lütfen gerçek bir etiket yaz.');return}
+ v=v.charAt(0).toLocaleUpperCase('tr')+v.slice(1);
+ const box=$(gid);
+ const exists=[...box.children].find(c=>c.textContent.toLocaleLowerCase('tr')===v.toLocaleLowerCase('tr'));
+ if(exists){exists.classList.add('sel');inp.value='';toast('Bu etiket zaten listede — seçildi ✓');return}
+ const c=document.createElement('span');
+ c.className='chip custom sel';c.textContent=v;
+ c.onclick=()=>c.classList.toggle('sel');
+ box.appendChild(c);inp.value='';
+ toast('"'+v+'" eklendi ✓');
+}
+
+/* ================= FORM TUTARLILIK KURALLARI =================
+   Bazı seçimler belirli aşamaları gerektirir: 18 yaşında doktor olunmaz,
+   ilköğretim mezunu avukat olunmaz. Tutarsız beyan kayıtta durdurulur. */
+const JOB_MIN_EDU={'Doktor':'Lisans','Diş Hekimi':'Lisans','Eczacı':'Lisans','Veteriner':'Lisans','Avukat':'Lisans','Hukukçu':'Lisans','Mühendis':'Lisans','Mimar':'Lisans','Psikolog':'Lisans','Öğretmen':'Lisans','Akademisyen':'Yüksek Lisans'};
+const JOB_MIN_AGE={'Doktor':24,'Diş Hekimi':23,'Eczacı':23,'Veteriner':23,'Avukat':23,'Hukukçu':22,'Mühendis':22,'Mimar':22,'Psikolog':22,'Öğretmen':22,'Akademisyen':24};
+const EDU_MIN_AGE={'Ön Lisans':20,'Lisans':21,'Yüksek Lisans':23,'Doktora':26};
+function profileConsistency(age,edu,job){
+ // Kurallar iç bilgidir; kullanıcıya yalnızca genel uyarı gösterilir.
+ if(JOB_MIN_EDU[job] && (EDU_LEVEL[edu]||0) < EDU_LEVEL[JOB_MIN_EDU[job]])return true;
+ if(JOB_MIN_AGE[job] && age < JOB_MIN_AGE[job])return true;
+ if(EDU_MIN_AGE[edu] && age < EDU_MIN_AGE[edu])return true;
+ return false;
+}
+
+/* form–test çapraz kontrolü için etiket kümeleri */
+const SOCIAL_TAGS=['Dans','Tiyatro','Moda','Gönüllülük','Girişimcilik','Spor'];
+const SOLO_TAGS=['Kitap Okumak','Satranç','Resim','Bahçecilik','Video Oyunları','Astronomi'];
+
+/* ---- Demo üyeler (ek: yaşam standardı beklentisi 0-100) ---- */
+function ax(e,n,f,j,ek){return{EI:e,SN:n,TF:f,JP:j,EK:ek}}
+const MEMBERS=[
+ {name:'Kerem',age:29,gender:'Erkek',city:'Muğla',job:'Turizm / Otelcilik',edu:'Lisans',marital:'Bekar',goal:'Üçüne de Açığım',height:176,body:'Atletik',axes:ax(88,82,74,22,50),tags:['Dalış','Kamp','Bisiklet','Seyahat','Doğa & Çevre','Gastronomi','Latin','Belgesel','Öykü','Sokak Lezzetleri'],favs:['paulo coelho','la la land','emma stone','can bonomo'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Yok',childW:'İsterim',pet:'Var',belief:'Maneviyata önem veririm',verified:true},  // ENFP
+ {name:'Ece',age:31,gender:'Kadın',city:'İzmir',job:'Serbest Meslek',edu:'Lisans',marital:'Bekar',goal:'Arkadaşlık / Dostluk',height:163,body:'Zayıf',axes:ax(32,84,86,28,42),tags:['Kitap Okumak','Resim','Bahçecilik','Sanat Tarihi','Doğa & Çevre','Sinema','Indie','Dram','Şiir','Ev Yemekleri'],favs:['sabahattin ali','amelie','audrey hepburn','nick cave'],diet:'Vejetaryen',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Yok',childW:'Kararsızım',pet:'Var',belief:'Belirtmek istemiyorum',verified:true},  // INFP
+ {name:'Barış',age:33,gender:'Erkek',city:'İzmir',job:'Yazılım / Bilişim',edu:'Lisans',marital:'Bekar',goal:'Arkadaşlık / Dostluk',height:180,body:'Zayıf',axes:ax(28,86,34,26,48),tags:['Video Oyunları','Satranç','Kitap Okumak','Teknoloji','Astronomi','Bilim','Elektronik','Bilim Kurgu','Bilim Kurgu & Fantastik','Kahve Tutkusu'],favs:['isaac asimov','matrix','edward norton','daft punk'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Yok',childW:'Kararsızım',pet:'Yok ama severim',belief:'Belirtmek istemiyorum',verified:true},  // INTP
+ {name:'Duygu',age:35,gender:'Kadın',city:'İzmir',job:'İç Mimar / Tasarımcı',edu:'Lisans',marital:'Bekar',goal:'Üçüne de Açığım',height:168,body:'Zayıf',axes:ax(36,38,84,30,60),tags:['Fotoğrafçılık','Resim','Yüzme','Sanat Tarihi','Mimari','Doğa & Çevre','Indie','Bağımsız','Öykü','Kahve Tutkusu'],favs:['tezer özlü','ruhların kaçışı','marion cotillard','erik satie'],diet:'Vejetaryen',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Yok',childW:'Kararsızım',pet:'Var',belief:'Maneviyata önem veririm',verified:true},  // ISFP
+ {name:'Sevgi',age:36,gender:'Kadın',city:'Manisa',job:'İnsan Kaynakları',edu:'Lisans',marital:'Bekar',goal:'Romantik İlişki',height:165,body:'Normal',axes:ax(84,34,86,78,58),tags:['Yemek Yapmak','Pilates','Dans','Gönüllülük','Moda','Psikoloji','Pop','Romantik Komedi','Kişisel Gelişim','Tatlılar'],favs:['ayşe kulin','titanik','beren saat','tarkan'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Yok',childW:'İsterim',pet:'Var',belief:'İnançlıyım',verified:true},  // ESFJ
+ {name:'Ozan',age:38,gender:'Erkek',city:'İzmir',job:'Medya / İletişim',edu:'Lisans',marital:'Bekar',goal:'Üçüne de Açığım',height:178,body:'Normal',axes:ax(80,88,38,24,58),tags:['Enstrüman','Doğa Yürüyüşü','Video Oyunları','Girişimcilik','Sinema','Felsefe','Indie','Komedi','Deneme','Sokak Lezzetleri'],favs:['oğuz atay','büyük budapeşte oteli','ryan gosling','arctic monkeys'],diet:'Her şeyi yerim',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Yok',childW:'Kararsızım',pet:'Yok ama severim',belief:'Belirtmek istemiyorum',verified:true},  // ENTP
+ {name:'Volkan',age:39,gender:'Erkek',city:'İzmir',job:'Mühendis',edu:'Lisans',marital:'Bekar',goal:'Hobi / Aktivite Arkadaşı',height:181,body:'Atletik',axes:ax(30,32,26,24,52),tags:['Motosiklet','Dalış','Bisiklet','Otomobil','Teknoloji','Spor','Rock','Aksiyon','Çizgi Roman','Sokak Lezzetleri'],favs:['philip k dick','fight club','christian bale','metallica'],diet:'Her şeyi yerim',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Yok',childW:'Kararsızım',pet:'Var',belief:'Belirtmek istemiyorum',verified:true},  // ISTP
+ {name:'Pelin',age:41,gender:'Kadın',city:'İzmir',job:'Psikolog',edu:'Yüksek Lisans',marital:'Bekar',goal:'Romantik İlişki',height:166,body:'Normal',axes:ax(30,88,76,72,55),tags:['Yoga','Kitap Okumak','Meditasyon','Psikoloji','Felsefe','Gönüllülük','Klasik','Bağımsız','Şiir','Vegan & Sağlıklı'],favs:['hermann hesse','cennet sineması','juliette binoche','ludovico einaudi'],diet:'Vejetaryen',smoke:'İçmiyorum',drink:'Kullanmıyorum',childD:'Yok',childW:'İsterim',pet:'Var',belief:'Maneviyata önem veririm',verified:true},  // INFJ
+ {name:'Cenk',age:43,gender:'Erkek',city:'İstanbul',job:'Satış / Pazarlama',edu:'Lisans',marital:'Boşanmış',goal:'Romantik İlişki',height:183,body:'Atletik',axes:ax(86,28,30,26,74),tags:['Fitness','Motosiklet','Tenis','Spor','Girişimcilik','Otomobil','Rock','Aksiyon','Biyografi','Kebap & Izgara'],favs:['dan brown','pulp fiction','brad pitt','kenan doğulu'],diet:'Her şeyi yerim',smoke:'İçiyorum',drink:'Sosyal içici',childD:'Var — benimle yaşamıyor',childW:'Kararsızım',pet:'Yok ama severim',belief:'Belirtmek istemiyorum',verified:true},  // ESTP
+ {name:'Gülşah',age:45,gender:'Kadın',city:'İzmir',job:'Öğretmen',edu:'Lisans',marital:'Boşanmış',goal:'Arkadaşlık / Dostluk',height:167,body:'Balık Etli',axes:ax(82,70,84,76,56),tags:['Dans','Yemek Yapmak','Kitap Okumak','Gönüllülük','Tiyatro','Psikoloji','Türkçe Slow','Dram','Roman','Ev Yemekleri'],favs:['zülfü livaneli','babam ve oğlum','şener şen','sezen aksu'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Var — benimle yaşıyor',childW:'İstemem',pet:'Var',belief:'İnançlıyım',verified:true},  // ENFJ
+ {name:'Nihal',age:47,gender:'Kadın',city:'İzmir',job:'Akademisyen',edu:'Doktora',marital:'Boşanmış',goal:'Arkadaşlık / Dostluk',height:168,body:'Normal',axes:ax(24,84,30,78,62),tags:['Kitap Okumak','Satranç','Meditasyon','Felsefe','Bilim','Tarih','Klasik','Belgesel','Deneme','Gurme Deneyimler'],favs:['friedrich nietzsche','2001 uzay macerası','tilda swinton','johann sebastian bach'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Var — benimle yaşıyor',childW:'İstemem',pet:'Yok ama severim',belief:'İnançlı değilim',verified:true},  // INTJ
+ {name:'Hakan',age:49,gender:'Erkek',city:'İzmir',job:'Muhasebe / Mali Müşavir',edu:'Lisans',marital:'Boşanmış',goal:'Romantik İlişki',height:175,body:'Normal',axes:ax(26,22,32,88,64),tags:['Balık Tutmak','Satranç','Koşu','Tarih','Yatırım & Finans','Otomobil','Türk Sanat Müziği','Polisiye','Polisiye & Gerilim','Türk Mutfağı'],favs:['ahmet ümit','esaretin bedeli','morgan freeman','zeki müren'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Var — benimle yaşamıyor',childW:'İstemem',pet:'Yok ama severim',belief:'İnançlıyım',verified:true},  // ISTJ
+ {name:'Şule',age:51,gender:'Kadın',city:'İzmir',job:'Sanatçı',edu:'Lise',marital:'Boşanmış',goal:'Arkadaşlık / Dostluk',height:170,body:'Balık Etli',axes:ax(90,36,80,28,56),tags:['Dans','Enstrüman','Yemek Yapmak','Tiyatro','Moda','Gastronomi','Türkçe Slow','Komedi','Roman','Deniz Ürünleri'],favs:['murathan mungan','vizontele','yılmaz erdoğan','ajda pekkan'],diet:'Her şeyi yerim',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Var — benimle yaşamıyor',childW:'İstemem',pet:'Var',belief:'Maneviyata önem veririm',verified:true},  // ESFP
+ {name:'Serkan',age:54,gender:'Erkek',city:'İzmir',job:'Esnaf / İşletmeci',edu:'Lisans',marital:'Boşanmış',goal:'Romantik İlişki',height:182,body:'Atletik',axes:ax(78,66,26,86,82),tags:['Fitness','Satranç','Koşu','Girişimcilik','Yatırım & Finans','Spor','Rock','Biyografi','Tarih','Gurme Deneyimler'],favs:['marcus aurelius','the godfather','al pacino','queen'],diet:'Her şeyi yerim',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Var — benimle yaşamıyor',childW:'İstemem',pet:'Var',belief:'İnançlıyım',verified:true},  // ENTJ
+ {name:'Meral',age:56,gender:'Kadın',city:'İzmir',job:'Sağlık Çalışanı',edu:'Ön Lisans',marital:'Dul',goal:'Arkadaşlık / Dostluk',height:162,body:'Balık Etli',axes:ax(34,26,82,80,46),tags:['Yemek Yapmak','Bahçecilik','El Sanatları','Gönüllülük','Hayvanlar','Sanat Tarihi','Türk Halk Müziği','Yerli Sinema','Roman','Ev Yemekleri'],favs:['yaşar kemal','eşkıya','türkan şoray','neşet ertaş'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Kullanmıyorum',childD:'Var — benimle yaşamıyor',childW:'İstemem',pet:'Var',belief:'İnançlıyım',verified:true},  // ISFJ
+ {name:'Tuncay',age:59,gender:'Erkek',city:'İzmir',job:'Emekli',edu:'Lisans',marital:'Dul',goal:'Arkadaşlık / Dostluk',height:174,body:'Kilolu',axes:ax(72,24,28,90,60),tags:['Doğa Yürüyüşü','Balık Tutmak','Satranç','Tarih','Spor','Otomobil','Türk Halk Müziği','Tarihî','Biyografi','Kebap & Izgara'],favs:['aziz nesin','muhsin bey','kemal sunal','barış manço'],diet:'Her şeyi yerim',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Var — benimle yaşamıyor',childW:'İstemem',pet:'Yok ama severim',belief:'İnançlıyım',verified:true},  // ESTJ
+ {name:'Onur',age:30,gender:'Erkek',city:'Muğla',job:'Esnaf / İşletmeci',edu:'Lise',marital:'Bekar',goal:'Üçüne de Açığım',height:177,body:'Normal',axes:ax(40,42,80,32,44),tags:['El Sanatları','Yüzme','Bahçecilik','Doğa & Çevre','Sanat Tarihi','Gastronomi','Blues','Bağımsız','Öykü','Deniz Ürünleri'],favs:['sait faik abasıyanık','komşum totoro','song kang ho','chet baker'],diet:'Pesketaryen',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Yok',childW:'Kararsızım',pet:'Var',belief:'Maneviyata önem veririm',verified:true},  // ISFP
+ {name:'Gizem',age:32,gender:'Kadın',city:'İzmir',job:'Diş Hekimi',edu:'Lisans',marital:'Bekar',goal:'Hobi / Aktivite Arkadaşı',height:169,body:'Atletik',axes:ax(32,30,34,28,58),tags:['Bisiklet','Dalış','Tenis','Spor','Teknoloji','Otomobil','Rock','Aksiyon','Çizgi Roman','Uzak Doğu Mutfağı'],favs:['stephen king','oldboy','natalie portman','pearl jam'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Yok',childW:'Kararsızım',pet:'Var',belief:'Belirtmek istemiyorum',verified:true},  // ISTP
+ {name:'Sinan',age:33,gender:'Erkek',city:'İzmir',job:'İnsan Kaynakları',edu:'Lisans',marital:'Bekar',goal:'Romantik İlişki',height:179,body:'Normal',axes:ax(80,64,80,74,58),tags:['Koşu','Yemek Yapmak','Enstrüman','Gönüllülük','Kişisel Gelişim','Psikoloji','Pop','Dram','İtalyan Mutfağı'],favs:['elif şafak','forrest gump','tom hanks','coldplay'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Yok',childW:'İsterim',pet:'Yok ama severim',belief:'İnançlıyım',verified:true},  // ENFJ
+ {name:'Aylin',age:34,gender:'Kadın',city:'İzmir',job:'Veteriner',edu:'Lisans',marital:'Bekar',goal:'Romantik İlişki',height:167,body:'Normal',axes:ax(84,78,80,26,52),tags:['Doğa Yürüyüşü','Kamp','Fotoğrafçılık','Hayvanlar','Seyahat','Doğa & Çevre','Indie','Belgesel','Öykü','Vegan & Sağlıklı'],favs:['jose saramago','esintiler','cate blanchett','sigur ros'],diet:'Vejetaryen',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Yok',childW:'İsterim',pet:'Var',belief:'Maneviyata önem veririm',verified:true},  // ENFP
+ {name:'Tunç',age:36,gender:'Erkek',city:'İzmir',job:'Mimar',edu:'Lisans',marital:'Bekar',goal:'Romantik İlişki',height:184,body:'Zayıf',axes:ax(28,80,34,82,68),tags:['Satranç','Fotoğrafçılık','Koşu','Mimari','Felsefe','Bilim','Klasik','Bilim Kurgu','Deneme','Gurme Deneyimler'],favs:['italo calvino','blade runner','gary oldman','claude debussy'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Yok',childW:'Kararsızım',pet:'Yok ama severim',belief:'İnançlı değilim',verified:true},  // INTJ
+ {name:'Burcu',age:37,gender:'Kadın',city:'İzmir',job:'Polis / Asker',edu:'Lisans',marital:'Bekar',goal:'Üçüne de Açığım',height:172,body:'Atletik',axes:ax(82,30,34,30,62),tags:['Fitness','Motosiklet','Koşu','Spor','Otomobil','Seyahat','Rap','Aksiyon','Biyografi','Sokak Lezzetleri'],favs:['agatha christie','gladyatör','denzel washington','sertab erener'],diet:'Her şeyi yerim',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Yok',childW:'Kararsızım',pet:'Var',belief:'Belirtmek istemiyorum',verified:true},  // ESTP
+ {name:'Alp',age:40,gender:'Erkek',city:'İzmir',job:'Medya / İletişim',edu:'Lisans',marital:'Boşanmış',goal:'Arkadaşlık / Dostluk',height:176,body:'Normal',axes:ax(88,40,76,30,60),tags:['Enstrüman','Dans','Yemek Yapmak','Tiyatro','Gastronomi','Sinema','Türkçe Slow','Komedi','Roman','Sokak Lezzetleri'],favs:['aziz nesin','hayat güzeldir','cem yılmaz','duman'],diet:'Her şeyi yerim',smoke:'İçiyorum',drink:'Sosyal içici',childD:'Var — benimle yaşamıyor',childW:'Kararsızım',pet:'Var',belief:'Belirtmek istemiyorum',verified:true},  // ESFP
+ {name:'Ayça',age:42,gender:'Kadın',city:'Ankara',job:'Akademisyen',edu:'Doktora',marital:'Bekar',goal:'Arkadaşlık / Dostluk',height:164,body:'Zayıf',axes:ax(30,82,38,30,54),tags:['Kitap Okumak','Satranç','Meditasyon','Astronomi','Bilim','Felsefe','Klasik','Bilim Kurgu','Bilim Kurgu & Fantastik','Kahve Tutkusu'],favs:['ursula k le guin','interstellar','tilda swinton','johann sebastian bach'],diet:'Vejetaryen',smoke:'İçmiyorum',drink:'Kullanmıyorum',childD:'Yok',childW:'İstemem',pet:'Var',belief:'İnançlı değilim',verified:true},  // INTP
+ {name:'Tolga',age:44,gender:'Erkek',city:'İzmir',job:'Sanatçı',edu:'Lisans',marital:'Boşanmış',goal:'Arkadaşlık / Dostluk',height:173,body:'Zayıf',axes:ax(34,80,82,30,40),tags:['Enstrüman','Kitap Okumak','Resim','Sinema','Felsefe','Sanat Tarihi','Blues','Bağımsız','Şiir','Ev Yemekleri'],favs:['cemal süreya','uzak','yılmaz güney','leonard cohen'],diet:'Her şeyi yerim',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Var — benimle yaşamıyor',childW:'İstemem',pet:'Var',belief:'Maneviyata önem veririm',verified:true},  // INFP
+ {name:'Filiz',age:44,gender:'Kadın',city:'İzmir',job:'Lojistik / Ulaştırma',edu:'Lisans',marital:'Boşanmış',goal:'Romantik İlişki',height:166,body:'Normal',axes:ax(74,30,32,86,66),tags:['Pilates','Koşu','Yemek Yapmak','Spor','Yatırım & Finans','Tarih','Pop','Polisiye','Polisiye & Gerilim','Türk Mutfağı'],favs:['ahmet ümit','kuzuların sessizliği','meryl streep','tarkan'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Var — benimle yaşıyor',childW:'İstemem',pet:'Yok ama severim',belief:'İnançlıyım',verified:true},  // ESTJ
+ {name:'Neslihan',age:46,gender:'Kadın',city:'İstanbul',job:'Avukat',edu:'Lisans',marital:'Boşanmış',goal:'Üçüne de Açığım',height:170,body:'Normal',axes:ax(76,84,40,28,72),tags:['Satranç','Tenis','Kitap Okumak','Girişimcilik','Felsefe','Tiyatro','Jazz','Gerilim','Deneme','Gurme Deneyimler'],favs:['umberto eco','şeytanın avukatı','al pacino','nina simone'],diet:'Her şeyi yerim',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Var — benimle yaşıyor',childW:'İstemem',pet:'Yok ama severim',belief:'Belirtmek istemiyorum',verified:true},  // ENTP
+ {name:'Şeyda',age:48,gender:'Kadın',city:'İstanbul',job:'Hukukçu',edu:'Yüksek Lisans',marital:'Boşanmış',goal:'Romantik İlişki',height:171,body:'Atletik',axes:ax(76,62,30,88,84),tags:['Fitness','Tenis','Koşu','Yatırım & Finans','Girişimcilik','Sanat Tarihi','Klasik','Biyografi','Gurme Deneyimler'],favs:['yuval noah harari','the godfather','cate blanchett','fazıl say'],diet:'Glutensiz / Özel',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Var — benimle yaşıyor',childW:'İstemem',pet:'Yok ama severim',belief:'Belirtmek istemiyorum',verified:true},  // ENTJ
+ {name:'Cem',age:50,gender:'Erkek',city:'İzmir',job:'Kamu Görevlisi',edu:'Lisans',marital:'Boşanmış',goal:'Romantik İlişki',height:175,body:'Kilolu',axes:ax(78,36,80,80,54),tags:['Yemek Yapmak','Balık Tutmak','Bahçecilik','Gönüllülük','Tarih','Hayvanlar','Türk Sanat Müziği','Yerli Sinema','Roman','Ev Yemekleri'],favs:['orhan pamuk','babam ve oğlum','şener şen','müslüm gürses'],diet:'Her şeyi yerim',smoke:'Ara sıra',drink:'Sosyal içici',childD:'Var — benimle yaşamıyor',childW:'İstemem',pet:'Var',belief:'İnançlıyım',verified:true},  // ESFJ
+ {name:'Ahmet',age:52,gender:'Erkek',city:'Manisa',job:'Eczacı',edu:'Lisans',marital:'Dul',goal:'Arkadaşlık / Dostluk',height:172,body:'Normal',axes:ax(32,28,78,84,58),tags:['Bahçecilik','Balık Tutmak','Koleksiyon','Hayvanlar','Tarih','Gönüllülük','Türk Halk Müziği','Belgesel','Türk Mutfağı'],favs:['ahmet hamdi tanpınar','cennet sineması','morgan freeman','neşet ertaş'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Kullanmıyorum',childD:'Var — benimle yaşamıyor',childW:'İstemem',pet:'Var',belief:'İnançlıyım',verified:true},  // ISFJ
+ {name:'Murat',age:53,gender:'Erkek',city:'İzmir',job:'Doktor',edu:'Lisans',marital:'Boşanmış',goal:'Romantik İlişki',height:178,body:'Normal',axes:ax(32,84,74,76,70),tags:['Meditasyon','Kitap Okumak','Doğa Yürüyüşü','Psikoloji','Felsefe','Gönüllülük','Klasik','Bağımsız','Vegan & Sağlıklı'],favs:['marcus aurelius','yedi samuray','anthony hopkins','erik satie'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Sosyal içici',childD:'Var — benimle yaşamıyor',childW:'İstemem',pet:'Yok ama severim',belief:'Maneviyata önem veririm',verified:true},  // INFJ
+ {name:'Neriman',age:58,gender:'Kadın',city:'İzmir',job:'Bankacı / Finans',edu:'Lisans',marital:'Dul',goal:'Arkadaşlık / Dostluk',height:163,body:'Normal',axes:ax(30,26,36,86,68),tags:['Yemek Yapmak','El Sanatları','Koleksiyon','Tarih','Yatırım & Finans','Sanat Tarihi','Türk Sanat Müziği','Tarihî','Klasikler','Türk Mutfağı'],favs:['yaşar kemal','esaretin bedeli','türkan şoray','zeki müren'],diet:'Her şeyi yerim',smoke:'İçmiyorum',drink:'Kullanmıyorum',childD:'Var — benimle yaşamıyor',childW:'İstemem',pet:'Yok ama severim',belief:'İnançlıyım',verified:true},  // ISTJ
+];
+
+/* ================= STATE ================= */
+let state={user:null,answers:new Array(Q.length).fill(0),times:[],qi:0,order:null,planSel:null,result:null,premium:0,attempts:0,blocked:false,
+ editing:false,convs:{},liked:new Set(),matched:new Set(),blockedM:new Set(),likedBy:[],viewedBy:[],
+ settings:{blurPhoto:false,visibility:'members',notif:true,beliefConsent:true},welcomed:false};
+
+/* ================= HELPERS ================= */
+const $=id=>document.getElementById(id);
+if(BETA_FREE){const np=document.getElementById('navPremium');if(np)np.style.display='none';}
+function syncTabbar(s){
+ document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===s));
+}
+function go(s){
+ document.querySelectorAll('[id^="screen-"]').forEach(e=>e.classList.add('hidden'));
+ $('screen-'+s).classList.remove('hidden');
+ document.querySelectorAll('.nav-links [data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===s));
+ window.scrollTo({top:0});
+ syncTabbar(s);
+}
+function closeModals(){['modalProfile','modalPremium','modalWelcome','modalCheckout'].forEach(id=>$(id).classList.add('hidden'))}
+function guardDiscover(){ if(!state.result){alert('Önce ücretsiz üye olup kişilik testini tamamlamalısın.');go('signup');return} go('discover');renderDiscover(); }
+function guardMe(){ if(!state.user){alert('Önce ücretsiz üye ol.');go('signup');return}
+ if(!state.result){alert('Profilini görebilmen için kişilik testini tamamlaman gerekiyor.');return}
+ renderMe(); go('me'); }
+function meTab(t){
+ $('tabP').classList.toggle('on',t==='p');$('tabA').classList.toggle('on',t==='a');$('tabS').classList.toggle('on',t==='s');
+ $('meProfile').classList.toggle('hidden',t!=='p');$('meAnalysis').classList.toggle('hidden',t!=='a');$('meSettings').classList.toggle('hidden',t!=='s');
+}
+function avColor(n){const c=['#A84860','#6F975F','#C99A2E','#7C8FB8','#9A6B8F','#B5764F'];return c[n.charCodeAt(0)%c.length]}
+function parseFavs(s){return s.split(',').map(x=>x.trim()).filter(x=>x.length>1)}
+
+
+
+/* ================= SEÇMELİ ALAN LİSTELERİ ================= */
+const IL_LIST=['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kırıkkale','Kırklareli','Kırşehir','Kilis','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak','Yurt Dışı'];
+const JOB_LIST=['Yazılım / Bilişim','Mühendis','Doktor','Diş Hekimi','Eczacı','Sağlık Çalışanı','Veteriner','Öğretmen','Akademisyen','Avukat','Hukukçu','Mimar','İç Mimar / Tasarımcı','Psikolog','Muhasebe / Mali Müşavir','Bankacı / Finans','Kamu Görevlisi','Polis / Asker','Esnaf / İşletmeci','Satış / Pazarlama','İnsan Kaynakları','Medya / İletişim','Sanatçı','Turizm / Otelcilik','Lojistik / Ulaştırma','Serbest Meslek','Öğrenci','Çalışmıyor','Emekli','Diğer'];
+function fillSelect(id,arr){const s=$(id);if(!s)return;arr.forEach(v=>{const o=document.createElement('option');o.textContent=v;s.appendChild(o)})}
+fillSelect('p_city',IL_LIST);fillSelect('p_birth',IL_LIST);fillSelect('p_job',JOB_LIST);
+/* ana sayfa Fugametre örneği: aynı kişi, iki farklı puan */
+if($('fgDemoA')){$('fgDemoA').innerHTML=fugametreSVG(87,92);$('fgDemoB').innerHTML=fugametreSVG(41,92)}
+
+/* ================= YARDIMCILAR: toast, doğrulama, fotoğraf ================= */
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function verifyEmail(){
+ if($('verifyCode').value.trim()!=='424242'){toast('Kod hatalı — demo kodu: 424242');return}
+ toast('E-posta doğrulandı ✓');go('profileform');
+}
+function photoPicked(inp){
+ const f=inp.files&&inp.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=e=>{state.tmpPhoto=e.target.result;const p=$('photoPrev');p.src=state.tmpPhoto;p.classList.add('on')};
+ r.readAsDataURL(f);
+}
+function avatarHTML(name,photo,size,blur){
+ const s=size||44;
+ if(photo)return `<div class="avatar" style="width:${s}px;height:${s}px"><img src="${photo}" alt="${name}"${blur?' style="filter:blur(6px)"':''}></div>`;
+ return `<div class="avatar" style="width:${s}px;height:${s}px;font-size:${Math.round(s*0.38)}px;background:${avColor(name)}">${name[0]}</div>`;
+}
+
+/* ================= SETUP ================= */
+function chipify(id,arr){$(id).innerHTML=arr.map(x=>`<span class="chip" onclick="this.classList.toggle('sel')">${x}</span>`).join('')}
+chipify('chips_hobby',HOBBIES);chipify('chips_interest',INTERESTS);
+chipify('chips_music',MUSIC);chipify('chips_film',FILMS);chipify('chips_book',BOOKS);chipify('chips_cuisine',CUISINES);
+
+/* ================= SIGNUP / PROFİL FORMU ================= */
+function submitSignup(){
+ const n=$('f_name').value.trim(),e=$('f_email').value.trim(),p=$('f_pass').value;
+ if(!n||!e.includes('@')||p.length<6){alert('Lütfen ad, geçerli e-posta ve en az 6 karakterli şifre gir.');return}
+ state.user={name:n,email:e};
+ $('verifyMail').textContent=e;
+ go('verify');
+}
+function sels(id){return[...document.querySelectorAll('#'+id+' .chip.sel')].map(c=>c.textContent)}
+function submitProfile(){
+ const age=+$('p_age').value;
+ if(!age||age<18){alert('Fugamate 18 yaş ve üzeri içindir.');return}
+ if(!$('p_city').value){alert('Yaşadığın şehri seç.');return}
+ if(!$('p_job').value){alert('Mesleğini seç.');return}
+ if(profileConsistency(age,$('p_edu').value,$('p_job').value)){
+  alert('⚠ Girdiğin bilgiler arasında tutarsızlık görünüyor. Lütfen formu tutarlı bilgiler girerek doldur.');return}
+ const GROUPS=[['Hobiler','chips_hobby'],['İlgi Alanları','chips_interest'],['Müzik Türleri','chips_music'],['Film / Dizi Türleri','chips_film'],['Kitap Türleri','chips_book'],['Mutfaklar & Lezzetler','chips_cuisine']];
+ for(const [label,id] of GROUPS){
+  if(sels(id).length<1){alert('Algoritmanın seni tanıyabilmesi için her başlıktan en az bir seçim yapmalısın. Eksik: '+label+'.');return}
+ }
+ const tags=GROUPS.flatMap(g=>sels(g[1]));
+ const FAV_FIELDS=[['Favori Yazar','p_fav_yazar','yazar'],['Favori Film','p_fav_film','film'],['Favori Oyuncu','p_fav_oyuncu','oyuncu'],['Favori Müzisyen','p_fav_muzisyen','muzisyen']];
+ const favOK=[],favUnverified=[];
+ for(const [label,id,kind] of FAV_FIELDS){
+  const items=parseFavs($(id).value);
+  if(items.length<1){alert('Favoriler bölümünde her alana en az bir isim yazmalısın. Eksik: '+label+'.');return}
+  for(const it of items){
+   const r=checkFav(it,kind);
+   if(!r.ok){alert('"'+it+'" gerçek bir isim gibi görünmüyor ('+label+'). Lütfen favorilerini özenle doldur.');return}
+   favOK.push(r.name);
+   if(!r.verified)favUnverified.push(r.name);
+  }
+ }
+ if(favUnverified.length && !state.favWarned){
+  state.favWarned=true;
+  alert('Şu favorileri kayıtlarımızda bulamadık: '+favUnverified.join(', ')+'.\n\nYazımını kontrol edip düzeltebilirsin. Kaydetmeye devam edersen bu isimler profilinde görünür, ancak doğrulanana kadar Fugametre hesabına katılmaz.');
+  return;
+ }
+ if(!$('p_self3').value.trim()){alert('"Kendini Üç Kelimeyle Anlat" alanını doldurmalısın.');return}
+ const favs=favOK.filter(n=>!favUnverified.includes(n)); // Fugametre yalnızca doğrulanmış favorileri sayar
+ const favsAll=favOK;
+ Object.assign(state.user,{
+  age,gender:$('p_gender').value,birth:$('p_birth').value.trim(),city:$('p_city').value.trim(),
+  job:$('p_job').value.trim(),edu:$('p_edu').value,marital:$('p_marital').value,goal:$('p_goal').value,
+  height:+$('p_height').value||null,body:$('p_body').value,eye:$('p_eye').value,hair:$('p_hair').value,
+  smoke:$('p_smoke').value,drink:$('p_drink').value,diet:$('p_diet').value,childD:$('p_childD').value,childW:$('p_childW').value,
+  pet:$('p_pet').value,belief:$('p_belief').value,zodiac:$('p_zodiac').value,self3:$('p_self3').value.trim(),
+  tags,favs,
+  favRaw:{yazar:$('p_fav_yazar').value,film:$('p_fav_film').value,oyuncu:$('p_fav_oyuncu').value,muzisyen:$('p_fav_muzisyen').value},
+  favsAll,favUnverified,
+  social:$('p_social').value.trim(),
+  photo:state.tmpPhoto||state.user.photo||null
+ });
+ if(state.editing){state.editing=false;$('profileSubmitBtn').textContent='Kişilik Testine Geç →';renderMe();go('me');toast('Profilin güncellendi ✓');return}
+ startTest();
+}
+
+
+/* ================= PROFİL DÜZENLEME ================= */
+function editProfile(){
+ const u=state.user;state.editing=true;
+ $('p_age').value=u.age;$('p_gender').value=u.gender;$('p_birth').value=u.birth||'';$('p_city').value=u.city;
+ $('p_job').value=u.job;$('p_edu').value=u.edu;$('p_marital').value=u.marital;$('p_goal').value=u.goal;
+ if(u.height)$('p_height').value=u.height;$('p_body').value=u.body;$('p_eye').value=u.eye;$('p_hair').value=u.hair;
+ $('p_smoke').value=u.smoke;$('p_drink').value=u.drink;$('p_diet').value=u.diet;$('p_childD').value=u.childD;$('p_childW').value=u.childW;
+ $('p_pet').value=u.pet;$('p_belief').value=u.belief;$('p_zodiac').value=u.zodiac;$('p_self3').value=u.self3||'';
+ const fr=u.favRaw||{};
+ $('p_fav_yazar').value=fr.yazar||'';$('p_fav_film').value=fr.film||'';$('p_fav_oyuncu').value=fr.oyuncu||'';$('p_fav_muzisyen').value=fr.muzisyen||'';
+ $('p_social').value=u.social||'';
+ document.querySelectorAll('.chips .chip').forEach(c=>c.classList.toggle('sel',u.tags.includes(c.textContent)));
+ if(u.photo){const p=$('photoPrev');p.src=u.photo;p.classList.add('on')}
+ $('profileSubmitBtn').textContent='Kaydet ✓';
+ go('profileform');
+}
+
+/* ================= TEST FLOW ================= */
+let qStart=0;
+function startTest(){go('test');if(state.blocked)return;state.qi=0;renderQ()}
+function qIdx(){return state.order?state.order[state.qi]:state.qi}
+function shuffleOrder(){const a=Q.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderQ(){
+ const i=qIdx(),q=Q[i];
+ $('qNo').textContent='SORU '+(state.qi+1);
+ $('qText').textContent=q.t;
+ $('testCount').textContent=(state.qi+1)+' / '+Q.length;
+ $('testFill').style.width=((state.qi)/Q.length*100)+'%';
+ $('qPrev').disabled=state.qi===0;
+ $('qNext').disabled=!state.answers[qIdx()]||state.qi===Q.length-1;
+ [...$('likert').children].forEach(b=>b.classList.toggle('sel',+b.dataset.v===state.answers[i]));
+ qStart=Date.now();
+}
+$('likert').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ state.answers[qIdx()]=+b.dataset.v;
+ state.times[qIdx()]=(Date.now()-qStart)/1000;
+ if(state.qi<Q.length-1){state.qi++;setTimeout(renderQ,140)}else finishTest();
+});
+function prevQ(){if(state.qi>0){state.qi--;renderQ()}}
+function nextQ(){ // yanıtlanmış sorular arasında ileri de gidilebilir
+ if(state.answers[qIdx()] && state.qi<Q.length-1){state.qi++;renderQ()}
+}
+function demoFill(consistent){
+ const base={EI:1+Math.random()*4,SN:1+Math.random()*4,TF:1+Math.random()*4,JP:1+Math.random()*4,EK:1+Math.random()*4};
+ Q.forEach((q,i)=>{
+  if(consistent){
+   if(q.ax==='V'){state.answers[i]=2}
+   else{let v=base[q.ax]+(Math.random()*1.6-0.8);if(q.rev)v=6-v;state.answers[i]=Math.max(1,Math.min(5,Math.round(v)))}
+   state.times[i]=3+Math.random()*4;
+  }else{
+   state.answers[i]=1+Math.floor(Math.random()*5); // tamamen rastgele → ikizler çelişir
+   state.times[i]=0.6+Math.random(); // aşırı hızlı
+  }
+ });
+ finishTest();
+}
+
+/* ================= PUANLAMA + ÇAPRAZ DOĞRULAMA ================= */
+function finishTest(){
+ if(state.answers.some(a=>!a)){alert('Tüm sorular yanıtlanmalı.');return}
+ state.attempts++;
+ // 1) Boyut puanları (0-100) — EK dahil 5 boyut
+ const sums={EI:[],SN:[],TF:[],JP:[],EK:[]};
+ Q.forEach((q,i)=>{
+  if(q.ax==='V')return;
+  let v=state.answers[i]; if(q.rev)v=6-v;
+  sums[q.ax].push(v);
+ });
+ const axes={};
+ for(const k in sums){const m=sums[k].reduce((a,b)=>a+b,0)/sums[k].length;axes[k]=Math.round((m-1)/4*100)}
+ const code=(axes.EI>=50?'E':'I')+(axes.SN>=50?'N':'S')+(axes.TF>=50?'F':'T')+(axes.JP>=50?'J':'P');
+
+ // 2) Çapraz doğrulama: ters ifadeli ikizler
+ let infreqFlag=0, pairBad=0, pairTotal=0;
+ Q.forEach((q,i)=>{
+  if(q.infreq && state.answers[i]>=4)infreqFlag++;
+  if(q.pair!==undefined){
+   pairTotal++;
+   const a=Q[q.pair].rev?6-state.answers[q.pair]:state.answers[q.pair];
+   const b=q.rev?6-state.answers[i]:state.answers[i];
+   const d=Math.abs(a-b);
+   if(d>=3)pairBad++;else if(d===2)pairBad+=0.5; // hafif çelişki de iz bırakır
+  }
+ });
+ // boyut içi savrulma: aynı özelliği ölçen sorulara verilen yanıtlar
+ // birbirinden çok sapıyorsa kişi kendisi gibi yanıtlamıyor demektir
+ let varFlags=0;
+ for(const k in sums){
+  const arr=sums[k],mean=arr.reduce((a,b)=>a+b,0)/arr.length;
+  const sd=Math.sqrt(arr.reduce((a,b)=>a+(b-mean)**2,0)/arr.length);
+  if(sd>1.28)varFlags++;
+ }
+ // düz çizgi ve hız kontrolleri
+ let run=1,maxRun=1;
+ for(let i=1;i<state.answers.length;i++){run=state.answers[i]===state.answers[i-1]?run+1:1;maxRun=Math.max(maxRun,run)}
+ const tooFast=state.times.filter(t=>t<1.2).length;
+
+ // DESEN DEDEKTÖRÜ — okumadan mekanik yanıtlamayı yakalar:
+ // yanıt dizisi kısa bir periyotla (2, 3 veya 4) kendini tekrar ediyorsa
+ // kişi soruları okumuyor, ritim tutturuyor demektir (zikzak, döngü vb.)
+ const A=state.answers, N=A.length;
+ let mechanical=false;
+ for(const p of [2,3,4]){
+  let hits=0; for(let i=p;i<N;i++) if(A[i]===A[i-p]) hits++;
+  if(hits/(N-p) >= 0.88){mechanical=true;break}
+ }
+ // dar repertuvar: 5 seçenekten yalnızca 1-2'sini kullanmak
+ const distinct = new Set(A).size;
+ // aşırı kararsızlık: yanıtların çoğunun "Kararsızım" olması test sonucunu anlamsızlaştırır
+ const neutralRate = A.filter(a=>a===3).length/N;
+ // bölgesel savsaklama: testin başı ya da sonu tek değere/mekanik ritme dönmüşse
+ function segBad(seg){
+  if(new Set(seg).size===1)return true;
+  for(const p of [2,3]){let hits=0;for(let i=p;i<seg.length;i++)if(seg[i]===seg[i-p])hits++;if(hits/(seg.length-p)>=0.9)return true}
+  return false;
+ }
+ const segFlag = !mechanical && (segBad(A.slice(0,24)) || segBad(A.slice(-24)));
+
+ // 3) FORM–TEST çapraz kontrolü: profil beyanı ile test sonucu çelişiyor mu?
+ const u=state.user;
+ let crossFlags=0;
+ const socialCnt=u.tags.filter(t=>SOCIAL_TAGS.includes(t)).length;
+ const soloCnt=u.tags.filter(t=>SOLO_TAGS.includes(t)).length;
+ if(socialCnt>=3 && axes.EI<=25)crossFlags++;   // profil çok sosyal, test aşırı içedönük
+ if(soloCnt>=3 && axes.EI>=75)crossFlags++;     // profil münzevi, test aşırı dışadönük
+ const crossScore=crossFlags===0?100:crossFlags===1?70:40;
+
+ // uç yanıt oranı: karakter oynayanlar 1 ve 5'lere yaslanır
+ const extremeRate=state.answers.filter(a=>a===1||a===5).length/state.answers.length;
+
+ let trust=100;
+ trust-=Math.round(pairBad/pairTotal*45);   // ikiz çelişkileri (ana sinyal)
+ trust-=varFlags*8;                         // boyut içi savrulma (2. sinyal)
+ trust-=infreqFlag*15;                      // abartılı benlik sunumu
+ if(extremeRate>0.70)trust-=10;             // uç yanıt kalıbı
+ if(maxRun>=12)trust-=15;                   // düz çizgi yanıtlama
+ if(tooFast>12)trust-=15;                   // düşünmeden yanıtlama
+ if(mechanical)trust-=45;                   // mekanik desen (zikzak / kısa döngü)
+ if(distinct<=2)trust-=15;                  // yalnızca 1-2 seçenek kullanmak
+ if(neutralRate>0.62)trust-=25;             // testin yarıdan fazlası "Kararsızım"
+ else if(neutralRate>0.50)trust-=10;
+ if(segFlag)trust-=35;                      // başı ya da sonu savsaklanmış test
+ trust-=crossFlags*10;                      // form-test çelişkisi
+ trust=Math.max(0,trust);
+
+ // 4) ÜYELİK ONAYI: güvenilirlik eşiğin altındaysa test yenilenir; ısrarda blok
+ if(trust<60){
+  const al=$('testAlert');
+  al.classList.remove('hidden');
+  if(state.attempts>=3){
+   state.blocked=true;
+   al.innerHTML='<b>⛔ Üyelik başvurun güvenlik incelemesine alındı.</b>'
+    +'Testi üç kez, güvenilir sonuç vermeyen şekilde tamamladın. Topluluğumuzdaki herkesin güvenliği için başvurun ekibimizce incelenecek; sonuç e-posta adresine bildirilecek.';
+   document.querySelector('#screen-test .q-card').style.display='none';
+   document.querySelector('#screen-test .testbar').style.display='none';
+   document.querySelector('#screen-test .form-actions').style.display='none';
+   window.scrollTo({top:0});
+   return;
+  }
+  al.innerHTML='<b>⚠ Üyeliğin henüz onaylanamadı.</b>'
+   +'Yanıtlarında, testin güvenilirliğini düşüren tutarsızlıklar tespit ettik. Lütfen soruları acele etmeden, üzerinde düşünerek ve <b>içinden geldiği gibi</b> yeniden yanıtla — doğru eşleşmelerin tek yolu bu. (Deneme '+state.attempts+'/3)';
+  state.answers=new Array(Q.length).fill(0);state.times=[];state.qi=0;
+  state.order=shuffleOrder(); // her yeni denemede sorular farklı sırada gelir
+  renderQ();window.scrollTo({top:0});
+  return;
+ }
+ $('testAlert').classList.add('hidden');
+
+ // 5) Profil doğruluğu
+ let profileScore=30;
+ profileScore+=Math.min(25,u.tags.length*2.5);
+ profileScore+=Math.min(20,u.favs.length*4);
+ if(u.birth)profileScore+=5;
+ if(u.height)profileScore+=5;
+ const socialStatus=u.social?'pending':'none';
+ if(u.social)profileScore+=15;
+ profileScore=Math.min(100,Math.round(profileScore));
+
+ state.result={axes,code,trust,profileScore,crossScore,socialStatus,pairBad,pairTotal,infreqFlag};
+ renderAnalysis(); renderMe(); go('me'); meTab('a');
+ $('navAuth').classList.add('hidden');
+ if(!state.welcomed){
+  state.welcomed=true;
+  // demo: birkaç üye profilini incelemiş olsun
+  state.user.axesLive=axes;
+  const cand=MEMBERS.map((m,idx)=>({idx,name:m.name,s:matchScore(state.user,m)})).sort((a,b)=>b.s-a.s);
+  state.viewedBy=cand.slice(0,3).map(x=>({name:x.name,idx:x.idx}));
+  updateMsgBadge();
+  setTimeout(()=>$('modalWelcome').classList.remove('hidden'),600);
+ }
+}
+
+function renderAnalysis(){
+ const r=state.result,t=TYPES[r.code];
+ $('typeCode').textContent=r.code;
+ $('typeName').textContent=t[0];
+ $('typeTitle').textContent='Merhaba '+state.user.name.split(' ')[0]+', sen bir '+t[0]+'sın';
+ $('typeDesc').textContent=t[1];
+ const A=[['Dışadönük (E)','İçedönük (I)',r.axes.EI],['Sezgisel (N)','Duyusal (S)',r.axes.SN],['Hisseden (F)','Düşünen (T)',r.axes.TF],['Yargılayan (J)','Algılayan (P)',r.axes.JP]];
+ $('axesBox').innerHTML='<h3 style="margin-bottom:16px;font-size:22px">Boyut Dağılımın</h3>'+A.map(([l,rr,v])=>`
+  <div class="axis"><div class="lbls"><span>${l} %${v}</span><span>%${100-v} ${rr}</span></div>
+  <div class="bar"><i style="width:${v}%"></i></div></div>`).join('')
+  +`<div class="axis" style="margin-top:6px"><div class="lbls"><span>Konfor Öncelikli %${r.axes.EK}</span><span>%${100-r.axes.EK} Sade Yaşam</span></div>
+  <div class="bar"><i class="gold" style="width:${r.axes.EK}%"></i></div>
+  <p style="font-size:12px;color:var(--muted);margin-top:6px">Yaşam standardı beklentin eşleştirmede denklik ölçütü olarak kullanılır — uyum, aynı masaya yakışmakla başlar.</p></div>`;
+ const tcls=v=>v>=75?'ok':v>=50?'warn':'bad';
+ const soc=r.socialStatus==='pending'
+   ?'<b class="warn">Beklemede ⏳</b>Sosyal profil incelemede'
+   :'<b class="bad">Eklenmedi</b>İsteğe bağlı rozet';
+ $('trustBox').innerHTML=`
+  <div class="pill"><b class="${tcls(r.trust)}">%${r.trust}</b>Yanıt Tutarlılığı<br><small style="color:var(--muted)">Yanıtlarının iç bütünlüğü</small></div>
+  <div class="pill"><b class="${tcls(r.crossScore)}">%${r.crossScore}</b>Profil–Test Uyumu<br><small style="color:var(--muted)">Beyanların test sonucunla örtüşüyor mu</small></div>
+  <div class="pill"><b class="${tcls(r.profileScore)}">%${r.profileScore}</b>Profil Doğruluğu<br><small style="color:var(--muted)">Form doluluğu ve detay düzeyi</small></div>
+  <div class="pill">${soc}</div>`;
+}
+
+/* ================= PROFİLİM SEKMESİ ================= */
+function renderMe(){
+ const u=state.user;
+ $('meName').innerHTML=avatarHTML(u.name,u.photo,56,state.settings.blurPhoto)+`<span>${u.name}</span><button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="editProfile()">✎ Profili Düzenle</button>`;
+ $('meName').style.cssText='display:flex;align-items:center;gap:14px;font-size:28px';
+ renderSettings();
+ const cell=(k,v)=>v?`<div class="cell"><span>${k}</span><b>${v}</b></div>`:'';
+ const fr=u.favRaw||{};
+ const favLine=(k,v)=>v&&v.trim()?`<p class="fav-line"><b>${k}:</b> ${v}</p>`:'';
+ $('meProfile').innerHTML=`
+  <div class="card" style="margin-bottom:16px">
+   <h3 style="margin-top:0">Kimlik & Yaşam</h3>
+   <div class="info-grid">
+    ${cell('Yaş',u.age)}${cell('Cinsiyet',u.gender)}${cell('Meslek',u.job)}
+    ${cell('Doğum Yeri',u.birth)}${cell('Şehir',u.city)}${cell('Eğitim',u.edu)}
+    ${cell('Medeni Durum',u.marital)}${cell('Aradığı',u.goal)}
+   </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+   <h3 style="margin-top:0">Fiziksel Özellikler</h3>
+   <div class="info-grid">
+    ${cell('Boy',u.height?u.height+' cm':'')}${cell('Vücut Tipi',u.body)}${cell('Göz Rengi',u.eye)}${cell('Saç Rengi',u.hair)}
+   </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+   <h3 style="margin-top:0">Yaşam Tarzı & Değerler</h3>
+   <div class="info-grid">
+    ${cell('Sigara',u.smoke)}${cell('İçki',u.drink)}${cell('Beslenme',u.diet)}${cell('Çocuk Durumu',u.childD)}
+    ${cell('Çocuk İsteği',u.childW)}${cell('Evcil Hayvan',u.pet)}${cell('İnanç',u.belief!=='Belirtmek istemiyorum'?u.belief:'')}
+    ${cell('Burç',u.zodiac!=='Belirtmek istemiyorum'?u.zodiac:'')}${cell('Üç Kelimeyle',u.self3)}
+   </div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+   <h3 style="margin-top:0">Zevkler & İlgi Alanları</h3>
+   <div class="tagrow">${u.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">Favorilerim</h3>
+   ${favLine('Yazarlar',fr.yazar)}${favLine('Filmler / Diziler',fr.film)}${favLine('Oyuncular',fr.oyuncu)}${favLine('Müzisyenler',fr.muzisyen)}
+   ${(!fr.yazar&&!fr.film&&!fr.oyuncu&&!fr.muzisyen)?'<p style="color:var(--muted);font-size:14px">Henüz favori eklemedin.</p>':''}
+  </div>`;
+}
+
+
+/* ================= AYARLAR (hesap, gizlilik, KVKK) ================= */
+function renderSettings(){
+ const s=state.settings,u=state.user;
+ $('meSettings').innerHTML=`
+  <div class="card" style="margin-bottom:16px">
+   <h3 style="margin-top:0">Hesap</h3>
+   <div class="setrow"><div class="sl"><b>E-posta</b><span>${u.email}</span></div><button class="btn btn-ghost btn-sm" onclick="toast('Doğrulama bağlantısı gönderildi (demo).')">Değiştir</button></div>
+   <div class="setrow"><div class="sl"><b>Şifre</b><span>En son bugün güncellendi</span></div><button class="btn btn-ghost btn-sm" onclick="toast('Şifre değiştirme bağlantısı e-postana gönderildi (demo).')">Şifre Değiştir</button></div>
+   <div class="setrow"><div class="sl"><b>Üyelik</b><span>${BETA_FREE?'Beta üyeliği — tüm özellikler ücretsiz':state.premium?state.premium+' aylık Premium aktif'+(state.premiumUntil?' · '+state.premiumUntil.toLocaleDateString('tr-TR')+' tarihine kadar':''):'Ücretsiz üyelik'}</span></div>${BETA_FREE?'':state.premium?'<button class="btn btn-ghost btn-sm" onclick="toast(\'Yenileme kapatıldı; dönem sonunda sona erer (demo).\')">Yenilemeyi Kapat</button>':'<button class="btn btn-primary btn-sm" onclick="openPremium()">Premium\'a Geç</button>'}</div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+   <h3 style="margin-top:0">Gizlilik</h3>
+   <div class="setrow"><div class="sl"><b>Fotoğrafımı bulanık göster</b><span>Diğer üyeler fotoğrafını ancak sen izin verince net görür</span></div><input type="checkbox" ${s.blurPhoto?'checked':''} onchange="state.settings.blurPhoto=this.checked;renderMe();toast('Ayar kaydedildi ✓')"></div>
+   <div class="setrow"><div class="sl"><b>Profil görünürlüğü</b><span>Gizli modda yalnızca ilgi gönderdiklerin seni görür</span></div><select onchange="state.settings.visibility=this.value;toast('Ayar kaydedildi ✓')"><option value="members" ${s.visibility==='members'?'selected':''}>Tüm üyeler</option><option value="hidden" ${s.visibility==='hidden'?'selected':''}>Gizli mod</option></select></div>
+   <div class="setrow"><div class="sl"><b>Bildirimler</b><span>Eşleşme ve mesaj bildirimleri</span></div><input type="checkbox" ${s.notif?'checked':''} onchange="state.settings.notif=this.checked;toast('Ayar kaydedildi ✓')"></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+   <h3 style="margin-top:0">Verilerim (KVKK)</h3>
+   <div class="setrow"><div class="sl"><b>İnanç bilgimin işlenmesi</b><span>Özel nitelikli veri — açık rızanı istediğin an geri çekebilirsin</span></div><input type="checkbox" ${s.beliefConsent?'checked':''} onchange="state.settings.beliefConsent=this.checked;toast(this.checked?'Rıza verildi ✓':'Rıza geri çekildi — inanç bilgin eşleştirmede kullanılmayacak')"></div>
+   <div class="setrow"><div class="sl"><b>Verilerimi indir</b><span>Profil, analiz ve tercihlerin — makine okunur JSON</span></div><button class="btn btn-ghost btn-sm" onclick="downloadMyData()">İndir</button></div>
+  </div>
+  <div class="card" style="border-color:rgba(201,74,87,.35)">
+   <h3 style="margin-top:0" class="danger">Tehlikeli Bölge</h3>
+   <div class="setrow"><div class="sl"><b>Hesabı dondur</b><span>Profilin gizlenir; dönünce kaldığın yerden devam edersin</span></div><button class="btn btn-ghost btn-sm" onclick="toast('Hesabın donduruldu (demo) — tekrar giriş yapınca açılır.')">Dondur</button></div>
+   <div class="setrow"><div class="sl"><b>Hesabı kalıcı sil</b><span>Kimlik verilerin silinir, mesajların anonimleştirilir. Geri alınamaz.</span></div><button class="btn btn-ghost btn-sm danger" onclick="deleteAccount()">Hesabı Sil</button></div>
+  </div>`;
+}
+function downloadMyData(){
+ const data={exportedAt:new Date().toISOString(),profile:state.user,analysis:state.result,settings:state.settings};
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='fugamate-verilerim.json';a.click();
+ toast('Verilerin indirildi ✓');
+}
+function deleteAccount(){
+ if(!confirm('Hesabını kalıcı olarak silmek istediğine emin misin?'))return;
+ if(!confirm('Bu işlem geri alınamaz. Analizin, eşleşmelerin ve mesajların silinecek. Onaylıyor musun?'))return;
+ location.reload();
+}
+
+/* ================= EŞLEŞTİRME ALGORİTMASI v4 =================
+   uyum = %32 kişilik + %8 yaşam standardı + %18 ortak etiket + %8 ortak favori
+        + %8 hedef + %12 demografi + %14 YAŞAM TARZI (sigara, içki, çocuk,
+          evcil hayvan, inanç — aynı zevkler yetmez; aynı hayat da gerekir)
+   Romantik hedefte evli/bekar uyuşmazlığı tüm skoru x0.65 sönümler. */
+function lifeScore(u,m,rom){
+ const lv=(arr,a,b)=>{const d=Math.abs(arr.indexOf(a)-arr.indexOf(b));return d<0?0.6:1-d*0.4};
+ const smoke=lv(['İçmiyorum','Ara sıra','İçiyorum'],u.smoke,m.smoke);
+ const drink=lv(['Kullanmıyorum','Sosyal içici','Düzenli'],u.drink,m.drink);
+ let child=1;
+ if(u.childW!==m.childW){
+  const set=[u.childW,m.childW];
+  child=set.includes('Kararsızım')?0.6:(rom?0.05:0.5); // İsterim×İstemem: romantikte sert çelişki
+ }
+ let pet=1;
+ if(u.pet!==m.pet)pet=([u.pet,m.pet].includes('İstemem')&&[u.pet,m.pet].includes('Var'))?0.15:0.7;
+ let belief=1;
+ if(u.belief!==m.belief)belief=[u.belief,m.belief].includes('Belirtmek istemiyorum')?0.7:0.4;
+ const plant=['Vejetaryen','Vegan','Pesketaryen'];
+ let diet=1;
+ if(u.diet!==m.diet){
+  if(plant.includes(u.diet)&&plant.includes(m.diet))diet=0.8;
+  else if([u.diet,m.diet].includes('Vegan'))diet=0.45;
+  else diet=0.7;
+ }
+ let s=(smoke+drink+child+pet+belief+diet)/6;
+ if(!rom)s=0.55+0.45*s; // arkadaşlıkta yaşam tarzı daha esnek
+ return s;
+}
+function matchScore(u,m){
+ const a=u.axesLive,b=m.axes;
+ const sim=k=>1-Math.abs(a[k]-b[k])/100;
+ const pers=0.35*sim('SN')+0.25*sim('TF')+0.20*sim('JP')+0.20*(1-Math.abs(a.EI-b.EI)/100*0.5);
+ const eco=sim('EK');
+
+ const set1=new Set(u.tags),set2=new Set(m.tags);
+ const inter=[...set1].filter(x=>set2.has(x)).length;
+ const jac=inter/Math.max(1,new Set([...set1,...set2]).size);
+ const tagScore=Math.min(1,jac*2.5);
+
+ const f1=new Set(u.favs||[]),f2=new Set(m.favs||[]);
+ const favInter=[...f1].filter(x=>f2.has(x)).length;
+ const favScore=Math.min(1,favInter/3);
+
+ let goal=0.2;
+ if(u.goal===m.goal)goal=1;
+ else if(u.goal==='Üçüne de Açığım'||m.goal==='Üçüne de Açığım')goal=0.65;
+
+ const cityS=u.city.toLowerCase()===m.city.toLowerCase()?1:0.15;
+ const ageS=1-Math.min(Math.abs(u.age-m.age),15)/15;
+ const eduS=1-Math.abs((EDU_LEVEL[u.edu]||4)-(EDU_LEVEL[m.edu]||4))/5;
+ const marS=u.marital===m.marital?1:0.6;
+ const demo=0.35*cityS+0.30*ageS+0.15*eduS+0.20*marS;
+
+ const romantic=g=>g==='Romantik İlişki'||g==='Üçüne de Açığım';
+ const rom=romantic(u.goal)||romantic(m.goal);
+ const life=lifeScore(u,m,rom);
+
+ let score=0.32*pers+0.08*eco+0.18*tagScore+0.08*favScore+0.08*goal+0.12*demo+0.14*life;
+ if(rom&&((u.marital==='Evli')!==(m.marital==='Evli')))score*=0.65;
+ return Math.round(score*100);
+}
+
+/* ================= FUGAMETRE İBRESİ =================
+   Yarım daire kadran: 5 renk dilimi (%20'lik kademeler) + ibre */
+function fugametreSVG(score,size){
+ size=size||84;
+ const cx=size/2, cy=size*0.60, r=size*0.40, sw=size*0.11;
+ const segs=[[0,20,'#CE3B3B'],[20,40,'#E07A2E'],[40,60,'#E0A82E'],[60,80,'#9DB93F'],[80,100,'#3FA45B']];
+ const ang=p=>Math.PI*(1-p/100);
+ const pt=(p,rad)=>[cx+rad*Math.cos(ang(p)), cy-rad*Math.sin(ang(p))];
+ let arcs='';
+ segs.forEach(([p1,p2,c])=>{
+  const [x1,y1]=pt(p1+1.5,r),[x2,y2]=pt(p2-1.5,r);
+  arcs+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="${sw}" fill="none"/>`;
+ });
+ const [nx,ny]=pt(score,r-sw*0.2);
+ const col=tierOf(score)[1];
+ return `<svg width="${size}" height="${size*0.82}" viewBox="0 0 ${size} ${size*0.82}" role="img" aria-label="Fugametre %${score}">
+  ${arcs}
+  <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="${col}" stroke-width="${size*0.035}" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="${cy}" r="${size*0.055}" fill="${col}"/>
+  <circle cx="${cx}" cy="${cy}" r="${size*0.022}" fill="#fff"/>
+  <text x="${cx}" y="${cy+size*0.20}" text-anchor="middle" font-family="Figtree" font-weight="800" font-size="${size*0.17}" fill="var(--ink)">%${score}</text>
+ </svg>`;
+}
+
+function tierOf(p){
+ if(p>=80)return['UYUMLU','#3FA45B'];
+ if(p>=60)return['UYUM SAĞLANABİLİR','#9DB93F'];
+ if(p>=40)return['ÇABA VE ŞANS LAZIM','#E0A82E'];
+ if(p>=20)return['KUMAR','#E07A2E'];
+ return['UZAK DUR','#CE3B3B'];
+}
+
+/* ================= KEŞFET ================= */
+function renderDiscover(){
+ const u=state.user; u.axesLive=state.result.axes;
+ const cities=[...new Set(MEMBERS.map(m=>m.city))];
+ if($('flt_city').options.length<=1)cities.forEach(c=>$('flt_city').insertAdjacentHTML('beforeend',`<option>${c}</option>`));
+ const fc=$('flt_city').value,fg=$('flt_gender').value,fmin=+$('flt_min').value||18,fmax=+$('flt_max').value||99,fgoal=$('flt_goal').value,fm=+$('flt_match').value;
+ const fs=$('flt_smoke').value,fed=$('flt_edu').value,fmar=$('flt_marital').value,fhmin=+$('flt_hmin').value||0,fhmax=+$('flt_hmax').value||999,
+       fdr=$('flt_drink').value,fcw=$('flt_childW').value,fbe=$('flt_belief').value,fpe=$('flt_pet').value,fbo=$('flt_body').value,fdi=$('flt_diet').value,fve=$('flt_verified').checked;
+ const list=MEMBERS.map((m,idx)=>({m,idx,score:matchScore(u,m)})).filter(x=>!state.blockedM.has(x.m.name))
+  .filter(x=>(!fc||x.m.city===fc)&&(!fg||x.m.gender===fg)&&x.m.age>=fmin&&x.m.age<=fmax&&(!fgoal||x.m.goal===fgoal)
+   &&(!fs||x.m.smoke===fs)&&(!fed||(EDU_LEVEL[x.m.edu]||0)>=(EDU_LEVEL[fed]||0))&&(!fmar||x.m.marital===fmar)
+   &&x.m.height>=fhmin&&x.m.height<=fhmax&&(!fdr||x.m.drink===fdr)&&(!fcw||x.m.childW===fcw)
+   &&(!fbe||x.m.belief===fbe)&&(!fpe||x.m.pet===fpe)&&(!fbo||x.m.body===fbo)&&(!fdi||x.m.diet===fdi)&&(!fve||x.m.verified)
+   &&x.score>=fm)
+  .sort((a,b)=>b.score-a.score);
+ const FREE_LIMIT=5;
+ $('dailyNote').innerHTML=isPrem()
+  ?'✦ <b>Premium:</b>&nbsp;Bugünün 5 özenli eşleşmesine ek olarak tüm profiller sana açık.'
+  :'🍵 <b>Bugünün 5 özenli eşleşmesi hazır.</b>&nbsp;Sonsuz kaydırma yok — az ama öz. Fazlası Premium ile açılır.';
+ $('profileList').innerHTML=list.length?list.map((x,pos)=>{
+  const[tl,tc]=tierOf(x.score);
+  const inner=`
+   <div class="top">
+    <div class="avatar" style="background:${avColor(x.m.name)}">${x.m.name[0]}</div>
+    <div><b>${x.m.name}, ${x.m.age} ${x.m.verified?'<span title=\"Doğrulanmış profil\" style=\"color:var(--indigo)\">✔</span>':''}</b><span>${x.m.city} · ${x.m.job}</span></div>
+    <div class="fugam" title="Fugametre">${fugametreSVG(x.score,72)}</div>
+   </div>
+   <span class="tierlabel" style="background:${tc}">${tl}</span>
+   <div class="tagrow">${x.m.tags.slice(0,4).map(t=>`<span>${t}</span>`).join('')}</div>`;
+  if(!isPrem()&&pos>=FREE_LIMIT){
+   return`<div class="pcard locked" onclick="openPremium()">
+    <div class="pblur">${inner}</div>
+    <div class="lockov"><span>🔒</span><b>Premium ile aç</b><small>Bugünün 5 özenli eşleşmesini gördün — acele etme, yarın 5 tane daha var.</small></div>
+   </div>`;
+  }
+  return`<div class="pcard" onclick="openProfile(${x.idx})">${inner}</div>`;
+ }).join('')
+  :'<p style="grid-column:1/-1;color:var(--muted);text-align:center;padding:40px">Bu filtrelerle eşleşen üye yok. Filtreleri genişletmeyi dene.</p>';
+}
+
+function openProfile(idx){
+ const m=MEMBERS[idx];state.user.axesLive=state.result.axes;
+ const score=matchScore(state.user,m);const[tl,tc]=tierOf(score);
+ const shared=m.tags.filter(t=>state.user.tags.includes(t));
+ const sharedFavs=(m.favs||[]).filter(f=>(state.user.favs||[]).includes(f));
+ $('modalProfileBody').innerHTML=`
+  <button class="close" onclick="closeModals()">✕</button>
+  <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+   <div class="avatar" style="width:72px;height:72px;font-size:28px;background:${avColor(m.name)}">${m.name[0]}</div>
+   <div><h2 style="font-size:28px">${m.name}, ${m.age} ${m.verified?'<span style=\"color:var(--indigo);font-size:15px;font-family:var(--font-b)\" title=\"Doğrulanmış\">✔ Doğrulanmış</span>':''}</h2>
+   <p style="color:var(--muted);font-size:14px">${m.job} · ${m.city} · ${m.edu} · ${m.marital}</p>
+   <p style="color:var(--muted);font-size:13px">${m.height} cm · ${m.body} · Aradığı: ${m.goal}</p>
+   <p style="color:var(--muted);font-size:13px">🚬 ${m.smoke} · 🍷 ${m.drink} · 🍽 ${m.diet} · 👶 Çocuk: ${m.childW.toLowerCase()} · 🐾 ${m.pet}${m.belief!=='Belirtmek istemiyorum'?' · 🕊 '+m.belief:''}</p></div>
+   <div style="margin-left:auto;text-align:center;position:relative"><div style="font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:800;margin-bottom:2px">FUGAMETRE <button class="fghelp" onclick="$('fgTip').classList.toggle('hidden')" aria-label="Fugametre nedir?">?</button></div>
+   <div id="fgTip" class="fgtip hidden">Fugametre bir profilin puanı değil, iki insanın puanıdır — bu puan yalnızca ikinize aittir. İçinde kişilik testinden zevklere, hobilerden yaşam tarzına kadar seni sen yapan her şey harmanlanır. Karışım oranları mı? Orası bizim özel reçetemiz.</div>${fugametreSVG(score,120)}<div style="margin-top:4px"><span class="tierlabel" style="background:${tc}">${tl}</span></div></div>
+  </div>
+  <h4 style="margin:16px 0 8px;font-size:20px">Ortak zevkleriniz (${shared.length})</h4>
+  <div class="tagrow">${shared.length?shared.map(t=>`<span style="background:#E4EEE4;color:#2F5A3C">✓ ${t}</span>`).join(''):'<span>Henüz ortak etiket yok</span>'}</div>
+  ${sharedFavs.length?`<h4 style="margin:16px 0 8px;font-size:20px">Ortak favorileriniz</h4><div class="tagrow">${sharedFavs.map(f=>`<span style="background:#F6ECD4;color:#7A5C10">★ ${f}</span>`).join('')}</div>`:''}
+  <h4 style="margin:16px 0 8px;font-size:20px">İlgi alanları</h4>
+  <div class="tagrow">${m.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+  <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+   ${state.liked.has(m.name)
+     ?(state.matched.has(m.name)
+        ?`<button class="btn btn-primary" onclick="startConv('${m.name}')">💬 Mesaj Gönder</button><span style="font-size:13px;color:var(--green);font-weight:700">🌸 Eşleştiniz</span>`
+        :`<span class="btn btn-ghost" style="cursor:default">✓ İlgi gönderildi</span>`)
+     :`<button class="btn btn-gold" onclick="likeMember(${idx})">✦ İlgileniyorum</button>`}
+   <button class="btn btn-ghost" onclick="closeModals()">Kapat</button>
+   <span style="margin-left:auto;display:flex;gap:14px">
+    <button style="background:none;font-size:13px;color:var(--muted);font-weight:600" onclick="reportMember('${m.name}')">⚑ Şikayet Et</button>
+    <button style="background:none;font-size:13px;color:var(--akane);font-weight:600" onclick="blockMember('${m.name}')">⊘ Engelle</button>
+   </span>
+  </div>`;
+ $('modalProfile').classList.remove('hidden');
+}
+
+
+/* ================= ANLAR + GÜNÜN SORUSU ================= */
+let MOMENTS=[
+ {who:'Elif',city:'İzmir',topic:'☕ Kahve',t:'Karşıyaka sahilinde gün batımına karşı filtre kahve. Kimse konuşmadı, gerek de yoktu.',likes:42,liked:false,comments:[{who:'Emre',t:'O sahil, o saat… bilirim 🌅'},{who:'Selin',t:'Fotoğrafını da bekliyoruz!'}]},
+ {who:'Deniz',city:'İstanbul',topic:'📖 Kitap',t:'Zweig okurken metroda durağımı kaçırdım. Pişman değilim.',likes:56,liked:false},
+ {who:'Emre',city:'İzmir',topic:'🎻 Müzik',t:'İki aydır çalıştığım Chopin nokturnünü bugün ilk kez baştan sona hatasız çaldım. Kimse duymadı ama ben duydum.',likes:31,liked:false},
+ {who:'Selin',city:'İzmir',topic:'🐾 Hayvanlar',t:'Kliniğe bırakılan yavru kediyi sahiplendim. Adı Fuga olacak sanırım.',likes:88,liked:false},
+ {who:'Can',city:'İzmir',topic:'🌊 Doğa',t:'Sabah koşusunda deniz o kadar durgundu ki durdum, sadece baktım.',likes:27,liked:false},
+ {who:'Aslı',city:'Antalya',topic:'🌿 Bahçe',t:'İlk domatesim kızardı. Küçücük ama benim.',likes:35,liked:false}
+];
+function guardMoments(){ renderMoments(); go('moments'); } // Anlar herkese açık; üyelik yalnızca paylaşım/etkileşimde istenir
+function requireMemberForMoments(action){
+ if(state.result)return true;
+ if(confirm('Bir an paylaşmak, beğenmek ve yorum yapmak için ücretsiz üye olmalısın.\n\nKişilik testini tamamlayıp aramıza katılmak ister misin?'))go('signup');
+ return false;
+}
+function renderMoments(){
+ const sb=$('shareBox');
+ if(sb){
+  if(state.result){
+   sb.classList.remove('guest');
+   if(sb.dataset.guest){ // üyeliğe geçince orijinal kutuyu geri yükle
+    sb.innerHTML=sb.dataset.orig;sb.dataset.guest='';
+   }
+  }else if(!sb.dataset.guest){
+   sb.dataset.orig=sb.innerHTML;sb.dataset.guest='1';sb.classList.add('guest');
+   sb.innerHTML='<b style="font-family:var(--font-b);font-size:14px;color:var(--ink)">Sen de bir anını paylaş 🌸</b>'
+    +'<p style="color:var(--muted);font-size:13.5px;margin:8px 0 14px">Anları herkes görebilir. Paylaşmak, beğenmek ve yorum yapmak için ücretsiz üye ol.</p>'
+    +'<button class="btn btn-primary btn-sm" onclick="go(\'signup\')">Ücretsiz Üye Ol →</button>';
+  }
+ }
+ $('momentFeed').innerHTML=MOMENTS.length?MOMENTS.map((m,i)=>`
+  <div class="mcard">
+   <div class="mtop">
+    ${avatarHTML(m.who,m.photo,38)}
+    <div><b>${m.who}</b><span>${m.city||''}</span></div>
+   </div>
+   <p>${m.t}</p>
+   ${m.img?`<img class="an-img" src="${m.img}" alt="">`:''}
+   <div class="mfoot">
+    <button class="${m.liked?'liked':''}" onclick="likeMoment(${i})">❤ ${m.likes}</button>
+    <button onclick="toggleComments(${i})">💬 ${(m.comments||[]).length||'Yorum'}</button>
+   </div>
+   <div class="comments hidden" id="cm${i}">
+    ${(m.comments||[]).map(c=>`<div class="c"><b>${c.who}:</b> ${c.t}</div>`).join('')}
+    <div class="chatrow" style="margin-top:8px"><input id="ci${i}" placeholder="Yorum yaz…" onkeydown="if(event.key==='Enter')addComment(${i})"><button class="btn btn-ghost btn-sm" onclick="addComment(${i})">Gönder</button></div>
+   </div>
+  </div>`).join('')
+  :'<p style="color:var(--muted);text-align:center;padding:30px">Henüz an paylaşılmamış — ilk sen paylaş 🌸</p>';
+}
+function toggleComments(i){$('cm'+i).classList.toggle('hidden')}
+function addComment(i){
+ if(!requireMemberForMoments())return;
+ const inp=$('ci'+i);const t=inp.value.trim();if(!t)return;
+ (MOMENTS[i].comments=MOMENTS[i].comments||[]).push({who:state.user.name.split(' ')[0],t:t.replace(/</g,'&lt;')});
+ renderMoments();$('cm'+i).classList.remove('hidden');
+}
+function likeMoment(i){if(!requireMemberForMoments())return;const m=MOMENTS[i];m.liked=!m.liked;m.likes+=m.liked?1:-1;renderMoments()}
+function shareMoment(){
+ if(!requireMemberForMoments())return;
+ const t=$('anText').value.trim();
+ if(t.length<5 && !state.tmpAnPhoto){toast('Anını birkaç kelimeyle anlat ya da bir fotoğraf ekle 🙂');return}
+ MOMENTS.unshift({who:state.user.name.split(' ')[0],city:state.user.city,photo:state.user.photo,t:t.replace(/</g,'&lt;'),img:state.tmpAnPhoto||null,likes:0,liked:false,comments:[]});
+ $('anText').value='';state.tmpAnPhoto=null;
+ const pv=$('anPhotoPrev');pv.classList.remove('on');pv.src='';$('anPhoto').value='';
+ renderMoments();renderMarquee();toast('Anın paylaşıldı 🌸');
+}
+function anPhotoPicked(inp){
+ const f=inp.files&&inp.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=e=>{state.tmpAnPhoto=e.target.result;const pv=$('anPhotoPrev');pv.src=state.tmpAnPhoto;pv.classList.add('on')};
+ r.readAsDataURL(f);
+}
+
+
+
+/* PWA: dinamik manifest (üretimde manifest.json + service worker + PNG ikonlarla değiştirilecek) */
+(function(){
+ const icon='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#FBF7F0"/><path d="M256 76 A180 180 0 1 1 128 128" fill="none" stroke="#A84860" stroke-width="34" stroke-linecap="round"/><path d="M256 128 A128 128 0 1 1 166 166" fill="none" stroke="#C99A2E" stroke-width="22" stroke-linecap="round"/></svg>');
+ const manifest={name:'Fugamate',short_name:'Fugamate',description:'Hayatına renk ve değer katacak insanlarla buluştuğun yer',start_url:'.',scope:'.',display:'standalone',orientation:'portrait',background_color:'#FBF7F0',theme_color:'#A84860',lang:'tr',icons:[{src:icon,sizes:'512x512',type:'image/svg+xml',purpose:'any'}]};
+ const link=document.createElement('link');link.rel='manifest';
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/json'}));
+ document.head.appendChild(link);
+})();
+/* sakura yaprakları */
+(function(){
+ const host=document.querySelector('.hero');if(!host)return;
+ const wrap=document.createElement('div');wrap.className='petals';host.insertBefore(wrap,host.firstChild);
+ for(let i=0;i<16;i++){
+  const p=document.createElement('i');p.className='petal';
+  const s=9+Math.random()*10;
+  p.style.width=s+'px';p.style.height=s+'px';
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(9+Math.random()*9)+'s';
+  p.style.animationDelay=(Math.random()*12)+'s';
+  wrap.appendChild(p);
+ }
+})();
+
+/* ================= CANLI KESİŞİM: Fugametre nefesi =================
+   İki eş halka yaklaşıp uzaklaşır; kesişim ORANI gerçek mercek (lens)
+   alanı formülüyle hesaplanır, yüzde ve rengi Fugametre kademesini izler. */
+(function(){
+ const svg=$('duoRings');if(!svg)return;
+ const R=30,MIDX=100;
+ const ringA=$('ringA'),ringB=$('ringB'),clipC=$('clipC'),lens=$('lensFill'),pct=$('duoPct');
+ function lensRatio(k){ // k = d/2r (0..1) → kesişim alanı / daire alanı
+  k=Math.min(1,Math.max(0,k));
+  return (2*Math.acos(k)-2*k*Math.sqrt(1-k*k))/Math.PI;
+ }
+ function setFrame(k){
+  const half=k*R;
+  ringA.setAttribute('cx',MIDX-half);clipC.setAttribute('cx',MIDX-half);
+  ringB.setAttribute('cx',MIDX+half);lens.setAttribute('cx',MIDX+half);
+  const score=Math.round(lensRatio(k)*100);
+  const[,color]=tierOf(score);
+  pct.textContent='%'+score;pct.setAttribute('fill',color);
+  lens.setAttribute('fill',color);
+ }
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setFrame(0.062); // hareketsiz: ~%92
+  return;
+ }
+ // Skor SABİT hızla değişir (yamuk hız profili): uçlarda nazik dönüş, ortada acele yok.
+ const PERIOD=32000, SMIN=2, SMAX=94, EASE=0.18;
+ function trapez(x){
+  const e=EASE, d=2*e*(1-e);
+  if(x<e)return x*x/d;
+  if(x>1-e)return 1-(1-x)*(1-x)/d;
+  return (x-e/2)/(1-e);
+ }
+ function kForScore(s){
+  let lo=0,hi=1;
+  for(let i=0;i<24;i++){const mid=(lo+hi)/2;(lensRatio(mid)*100>s)?lo=mid:hi=mid}
+  return (lo+hi)/2;
+ }
+ function tick(t){
+  const u=(t%PERIOD)/PERIOD;
+  const s01=u<0.5?trapez(u*2):trapez(2-2*u);
+  setFrame(kForScore(SMIN+(SMAX-SMIN)*s01));
+  requestAnimationFrame(tick);
+ }
+ requestAnimationFrame(tick);
+})();
+
+
+/* kayan an şeridi — gerçek an paylaşımları akar */
+function renderMarquee(){
+ const el=document.getElementById('marq'); if(!el)return;
+ const items=MOMENTS.slice(0,10).map(m=>{
+  const txt=m.t.length>90?m.t.slice(0,90)+'…':m.t;
+  return '<span class="marq-an">“'+txt+'” <i>— '+m.who+(m.city?', '+m.city:'')+'</i></span>';
+ });
+ const seq=items.concat(items).join('<span class="marq-dot">·</span>');
+ el.innerHTML=seq;
+}
+renderMarquee();
+
+
+/* ================= GÜVEN ARAÇLARI ================= */
+function reportMember(name){
+ const reason=prompt(name+' adlı üyeyi neden şikayet ediyorsun?\n1 · Sahte profil\n2 · Rahatsız edici davranış\n3 · Uygunsuz içerik\n4 · Diğer\n\nNumara gir:');
+ if(!reason)return;
+ toast('Şikayetin alındı — güvenlik ekibi 24 saat içinde inceleyecek. Teşekkürler 🙏');
+}
+function blockMember(name){
+ if(!confirm(name+' adlı üyeyi engellemek istediğine emin misin? Birbirinizi bir daha görmeyeceksiniz.'))return;
+ state.blockedM.add(name);
+ delete state.convs[name];
+ state.likedBy=state.likedBy.filter(x=>x.name!==name);
+ closeModals();renderDiscover();updateMsgBadge();
+ toast(name+' engellendi. Ayarlar üzerinden destek ekibine bildirebilirsin.');
+}
+
+/* ================= PREMIUM + SOHBET ================= */
+
+
+/* ================= ÖDEME AKIŞI ================= */
+function openCheckout(m){
+ const p=PLANS.find(x=>x.m===m);
+ const total=p.price_s||p.price;
+ const monthly=Math.round(p.price/p.m);
+ $('checkoutSummary').innerHTML=`
+  <div class="card" style="padding:16px;background:var(--indigo-soft);border-color:transparent">
+   <div style="display:flex;justify-content:space-between;align-items:center">
+    <div><b style="font-family:var(--font-b);font-size:15px">Fugamate Premium · ${p.m} Aylık</b>
+     <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Aylık ₺${monthly} · ${p.m} ay sonunda otomatik yenilenir</div></div>
+    <div style="font-family:var(--font-b);font-weight:800;font-size:22px;color:var(--indigo)">₺${total}</div>
+   </div>
+  </div>`;
+ $('modalPremium').classList.add('hidden');
+ $('modalCheckout').classList.remove('hidden');
+}
+function payNow(){
+ const num=$('ck_num').value.replace(/\s/g,'');
+ if(!$('ck_name').value.trim()){toast('Kart üzerindeki ismi gir.');return}
+ if(num.length<15){toast('Kart numarası eksik görünüyor.');return}
+ if(!/^\d{2}\/\d{2}$/.test($('ck_exp').value)){toast('Son kullanma tarihini AA/YY biçiminde gir.');return}
+ if($('ck_cvc').value.length<3){toast('CVC kodunu gir.');return}
+ if(!$('ck_terms').checked){toast('Devam etmek için sözleşmeyi onaylaman gerekiyor.');return}
+ $('modalCheckout').classList.add('hidden');
+ buyPremium(state.planSel);
+}
+
+
+/* ================= PREMIUM PLANLARI (tek kaynak) ================= */
+const PLANS=[
+ {m:1,price:349,per:'aylık ₺349',tag:''},
+ {m:3,price:799,per:'aylık ₺266 · %24 indirim',tag:'En Popüler'},
+ {m:6,price:1299,price_s:'1.299',per:'aylık ₺216 · %38 indirim',tag:'En Avantajlı'}
+];
+function plansHTML(){
+ return PLANS.map(p=>`
+  <div class="plan${p.tag==='En Popüler'?' best':''}${state.planSel===p.m?' sel':''}" onclick="selectPlan(${p.m})">
+   ${p.tag?`<span class="tag">${p.tag}</span>`:''}
+   <h4>${p.m} Aylık</h4>
+   <div class="price">₺${p.price_s||p.price}</div>
+   <div class="per">${p.per}</div>
+   <button class="btn ${state.planSel===p.m?'btn-primary':'btn-ghost'} btn-sm selbtn" onclick="event.stopPropagation();selectPlan(${p.m})">${state.planSel===p.m?'Seçildi ✓':'Seç'}</button>
+  </div>`).join('');
+}
+function selectPlan(m){
+ state.planSel=m;
+ if($('premPlans')&&!$('screen-premium').classList.contains('hidden'))$('premPlans').innerHTML=plansHTML();
+ if($('modalPlans')&&!$('modalPremium').classList.contains('hidden'))$('modalPlans').innerHTML=plansHTML();
+ openCheckout(m);
+}
+function renderPremiumPage(){
+ $('premPlans').innerHTML=plansHTML();
+ const ck=$('ck_num');
+ if(ck&&!ck._fmt){ck._fmt=true;ck.addEventListener('input',()=>{ck.value=ck.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim()});
+  const ex=$('ck_exp');ex.addEventListener('input',()=>{let v=ex.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);ex.value=v});}
+}
+
+function openPremium(){state.planSel=null;$('modalPlans').innerHTML=plansHTML();$('modalPremium').classList.remove('hidden')}
+function buyPremium(months){
+ state.premium=months;
+ state.premiumUntil=new Date(Date.now()+months*30*24*3600*1000);
+ $('modalPremium').classList.add('hidden');closeModals();
+ $('premiumBadge').classList.remove('hidden');
+ // eşleştiğin üyelerden ilk mesajlar gelsin
+ state.matched.forEach(n=>{if(!state.convs[n])state.convs[n]={msgs:[{who:'them',t:'Selam! Eşleştiğimizi görünce yazmak istedim 🌸'}],unread:1}});
+ updateMsgBadge();
+ toast('🎉 Premium aktif ('+months+' aylık) — sohbetlerin açıldı!');
+ if(!$('screen-premium').classList.contains('hidden')){renderMe();go('me');meTab('s')}
+ if(document.getElementById('screen-messages').classList.contains('hidden')===false)renderMessages();
+}
+
+/* ================= İLGİ, EŞLEŞME ve MESAJLAR ================= */
+function updateMsgBadge(){
+ const n=Object.values(state.convs).reduce((a,c)=>a+c.unread,0)+state.likedBy.filter(x=>!x.seen).length;
+ const b=$('msgBadge');b.textContent=n;b.classList.toggle('hidden',n===0);
+ const tb=$('tabMsgBadge');if(tb){tb.textContent=n;tb.classList.toggle('hidden',n===0)}
+}
+function likeMember(idx){
+ const m=MEMBERS[idx];
+ if(state.liked.has(m.name)){toast('Bu üyeye zaten ilgi gönderdin.');return}
+ state.liked.add(m.name);
+ openProfile(idx); // butonu tazele
+ toast('✦ İlgin '+m.name+' adlı üyeye iletildi');
+ state.user.axesLive=state.result.axes;
+ if(matchScore(state.user,m)>=60){ // demo: yüksek uyumda karşılık gelir
+  setTimeout(()=>{
+   state.matched.add(m.name);
+   state.likedBy.unshift({name:m.name,idx,seen:false,matched:true});
+   if(!state.convs[m.name])state.convs[m.name]={msgs:[{who:'them',t:'Selam! Eşleştiğimizi görünce yazmak istedim 🌸'}],unread:1};
+   updateMsgBadge();
+   toast('🌸 '+m.name+' da sana ilgi gönderdi — eşleştiniz! Mesajı seni bekliyor.');
+  },2200);
+ }
+}
+function startConv(name){
+ if(state.convs[name]){closeModals();go('messages');renderMessages(name);return} // okumak herkese açık
+ if(!isPrem()){openPremium();return} // yeni sohbet başlatmak Premium
+ state.convs[name]={msgs:[],unread:0};
+ closeModals();go('messages');renderMessages(name);
+}
+function guardMessages(){
+ if(!state.result){alert('Önce ücretsiz üye olup kişilik testini tamamlamalısın.');go('signup');return}
+ go('messages');renderMessages();
+}
+function renderLikesStrip(){
+ const viewers=state.viewedBy.map(v=>`
+  <div class="lp ${isPrem()?'':'blurred'}" ${isPrem()?`onclick="openProfile(${v.idx})" style="cursor:pointer"`:''}>
+   ${avatarHTML(isPrem()?v.name:'?',null,52)}${isPrem()?v.name:'•••'}
+  </div>`).join('');
+ const likers=state.likedBy.map(v=>`
+  <div class="lp" onclick="openProfile(${v.idx})" style="cursor:pointer">
+   <span class="heart">${v.matched?'🌸':'❤'}</span>${avatarHTML(v.name,null,52)}${v.name}
+  </div>`).join('');
+ $('likesStrip').innerHTML=
+  `<div class="lp" style="min-width:86px;text-align:left"><b style="font-family:var(--font-b);font-size:12px;color:var(--ink)">Seni<br>beğenenler</b></div>`
+  +(likers||'<div class="lp" style="align-self:center">Henüz yok</div>')
+  +`<div class="lp" style="min-width:86px;text-align:left;border-left:1px solid var(--line);padding-left:14px"><b style="font-family:var(--font-b);font-size:12px;color:var(--ink)">Profilini<br>inceleyenler</b></div>`
+  +(viewers||'<div class="lp" style="align-self:center">Henüz yok</div>')
+  +(isPrem()?'':'<div class="lp" style="align-self:center;min-width:140px"><button class="btn btn-primary btn-sm" onclick="openPremium()">Premium ile Gör</button></div>');
+ state.likedBy.forEach(x=>x.seen=true);
+ updateMsgBadge();
+}
+function renderMessages(openName){
+ renderLikesStrip();
+ const names=Object.keys(state.convs);
+ if(!names.length){
+  $('msgBody').innerHTML=`<div class="card" style="text-align:center;padding:40px">
+   <h3 style="margin-top:0">Henüz sohbetin yok</h3>
+   <p style="color:var(--muted);font-size:14px">Keşfet'ten bir profile ilgi gönder; eşleşince ilk mesaj burada seni bekler.</p>
+   <button class="btn btn-ghost btn-sm" onclick="go('discover');renderDiscover()">Keşfete Git</button></div>`;
+  return;
+ }
+ const active=openName||names[0];
+ const list=names.map(n=>{const c=state.convs[n];const last=c.msgs[c.msgs.length-1];
+  return `<div class="convitem ${n===active?'on':''}" onclick="renderMessages('${n}')">
+   ${avatarHTML(n,null,44)}<div><b>${n}</b><span>${last?last.t:''}</span></div>
+   ${c.unread?`<span class="unread">${c.unread}</span>`:''}</div>`}).join('');
+ const c=state.convs[active];c.unread=0;updateMsgBadge();
+ const midx=MEMBERS.findIndex(m=>m.name===active);
+ state.user.axesLive=state.result.axes;
+ const sc=midx>=0?matchScore(state.user,MEMBERS[midx]):null;
+ $('msgBody').innerHTML=`<div class="msg-layout chatting">
+  <div class="convlist">${list}</div>
+  <div class="chatpane">
+   <div class="chathead">${avatarHTML(active,null,40)}<div><b>${active}</b>${sc!==null?`<span style="font-size:12px;color:var(--muted)"> · Fugametre %${sc}</span>`:''}</div>
+    <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="renderMessages()">← Sohbetler</button></div>
+   <div class="chatbox" id="chatbox">${c.msgs.map(x=>`<div class="msg ${x.who}">${x.t}</div>`).join('')}</div>
+   ${isPrem()
+     ?`<div class="chatrow"><input id="chatInput" placeholder="Mesajını yaz…" onkeydown="if(event.key==='Enter')sendMsg('${active}')"><button class="btn btn-primary btn-sm" onclick="sendMsg('${active}')">Gönder</button></div>`
+     :`<div class="chatrow" style="justify-content:space-between;align-items:center;color:var(--muted);font-size:13.5px"><span>🔒 Mesajları okuyabilirsin — yanıt yazmak Premium ile açılır.</span><button class="btn btn-primary btn-sm" onclick="openPremium()">Planları Gör</button></div>`}
+  </div></div>`;
+ const box=$('chatbox');box.scrollTop=box.scrollHeight;
+}
+function sendMsg(name){
+ const inp=$('chatInput');const t=inp.value.trim();if(!t)return;
+ state.convs[name].msgs.push({who:'me',t:t.replace(/</g,'&lt;')});
+ inp.value='';
+ const box=$('chatbox');
+ box.insertAdjacentHTML('beforeend','<div class="msg me">'+t.replace(/</g,'&lt;')+'</div>');
+ setTimeout(()=>{const reply={who:'them',t:'Kesinlikle katılıyorum! Bir kahve içip konuşalım mı? ☕'};state.convs[name].msgs.push(reply);box.insertAdjacentHTML('beforeend','<div class="msg them">'+reply.t+'</div>');box.scrollTop=box.scrollHeight},900);
+ box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>

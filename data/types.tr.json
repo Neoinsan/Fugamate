@@ -1,0 +1,66 @@
+{
+ "INTJ": {
+  "name": "Stratejist",
+  "description": "Uzun vadeli düşünen, bağımsız ve kararlı. Az ama derin bağlar kurar; fikir tartışmalarından beslenir."
+ },
+ "INTP": {
+  "name": "Çözümleyici",
+  "description": "Meraklı, analitik ve özgün. Onu kazanmanın yolu zihnini kıpırdatan sohbetlerden geçer."
+ },
+ "ENTJ": {
+  "name": "Öncü",
+  "description": "Doğal lider; hedef odaklı ve net. Kendine güvenen, hızlı düşünen insanlarla iyi anlaşır."
+ },
+ "ENTP": {
+  "name": "Kıvılcım",
+  "description": "Tartışmayı ve fikir jimnastiğini seven, enerjik ve yaratıcı. Rutinden çabuk sıkılır."
+ },
+ "INFJ": {
+  "name": "Rehber",
+  "description": "Derin, sezgisel ve idealist. Küçük ama çok anlamlı bir çevre kurar; yüzeysellikten kaçar."
+ },
+ "INFP": {
+  "name": "Hayalperest",
+  "description": "Değerleriyle yaşayan, empatik ve yaratıcı. İçtenliği hisseder; sahiciliğe çekilir."
+ },
+ "ENFJ": {
+  "name": "İlham Veren",
+  "description": "İnsanları büyütür, bağ kurar, organize eder. Sıcak ve karizmatik bir sosyal mıknatıs."
+ },
+ "ENFP": {
+  "name": "Gezgin Ruh",
+  "description": "Coşkulu, sıcak, olasılıklarla dolu. Yeni insanlar ve yeni deneyimler onun yakıtıdır."
+ },
+ "ISTJ": {
+  "name": "Güvenilir",
+  "description": "Sözünün eri, düzenli ve sorumlu. Sadakati ve istikrarı arayanlar için sağlam bir liman."
+ },
+ "ISFJ": {
+  "name": "Gözeten",
+  "description": "Sessizce ilgilenen, koruyan, hatırlayan. Nezaketi ve emeği ilişkinin diline çevirir."
+ },
+ "ESTJ": {
+  "name": "Düzenleyici",
+  "description": "Pratik, kararlı, organize. Planı yapar, ekibi toplar, işi bitirir."
+ },
+ "ESFJ": {
+  "name": "Bağ Kuran",
+  "description": "Toplulukların kalbi; misafirperver ve ilgili. Uyumu ve birlikteliği önemser."
+ },
+ "ISTP": {
+  "name": "Usta",
+  "description": "Elleriyle düşünen, sakin ve pratik. Aksiyon ve özgürlük ister; laf kalabalığı sevmez."
+ },
+ "ISFP": {
+  "name": "Sanatçı",
+  "description": "Estetiğe ve ana duyarlı, yumuşak başlı ama özgür ruhlu. Deneyimle bağ kurar."
+ },
+ "ESTP": {
+  "name": "Aksiyoncu",
+  "description": "Cesur, enerjik, anı yaşayan. Heyecanı paylaşacak yol arkadaşları arar."
+ },
+ "ESFP": {
+  "name": "Neşe Kaynağı",
+  "description": "Sahnenin ve sofranın yıldızı. Eğlenceyi, spontaneliği ve insan sıcaklığını sever."
+ }
+}
